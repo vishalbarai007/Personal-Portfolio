@@ -1,0 +1,38 @@
+# STARK SYSTEMS — Architecture Guide
+
+## Design Identity
+- **Palette:** Strict Black (`#050507`, `#101014`), Crimson Red (`#B91F32`), White (`#F4F2F0`), Muted Neutral (`#A1A1AA`), Hairline Border (`#29292D`).
+- **Typography:** `Anton` (expressive uppercase display), `Inter` (editorial body), `IBM Plex Mono` (technical metadata & chapter labels).
+- **Aesthetic Rules:** High-contrast monochrome photography, generous negative space, sharp architectural framing, no glassmorphism, no unnecessary gradients or glow effects, no HUD gimmicks, and no fictional Iron Man / Marvel assets.
+
+## Rendering & Component Boundaries
+- **Server-First:** Pages, layouts, data composition, and static UI primitives (`src/components/ui/*`) remain React Server Components.
+- **Scoped Client Islands:** Add `"use client"` only where browser APIs, interactive state, Framer Motion, GSAP timelines, or Lenis scroll hooks are strictly required.
+- **Data Decoupling:** All personal stats, project copy, roles, and navigation items live in `src/data/` typed via `src/types/index.ts`, separate from visual components.
+
+## Motion & Accessibility Rules
+- Register GSAP + ScrollTrigger exclusively via `registerGsapPlugins()` in `src/animations/gsapConfig.ts`.
+- Wrap chapter timelines inside `createMotionSafeContext()` so `prefers-reduced-motion` is respected and all ScrollTriggers revert cleanly on unmount.
+- Preserve `overflow-x: clip` (never `overflow-x: hidden`) on `html`/`body` so sticky positioning and ScrollTrigger pinning function reliably.
+- Reserve `#B91F32` on `#050507` for large display accents, borders, and UI indicators (>= 3:1 contrast) or pair `#F4F2F0` text on `#B91F32` fills (~5.7:1 contrast).
+
+## Planned Modules & Directory Map
+| Directory | Status | Planned Files |
+| :--- | :--- | :--- |
+| `src/styles/` | Active (Module 01) | `tokens.css` |
+| `src/components/ui/` | Active (Module 01) | `Container.tsx`, `SectionLabel.tsx`, `SectionHeading.tsx`, `Button.tsx` |
+| `src/animations/` | Active (Module 01–04) | `gsapConfig.ts`, `animationHelpers.ts`, `menuAnimations.ts`, `footerAnimations.ts`, `heroAnimations.ts`, `aboutAnimations.ts` |
+| `src/hooks/` | Active (Module 01) | `useMediaQuery.ts`; planned: `useActiveSection.ts` |
+| `src/lib/` | Active (Module 01) | `constants.ts`, `utils.ts` |
+| `src/types/` | Active (Module 01–04) | `index.ts` |
+| `src/components/layout/` | Active (Module 02) | `Navbar.tsx`, `MenuToggle.tsx`, `FullScreenMenu.tsx`, `MenuLink.tsx`, `Footer.tsx`, `FooterHeadline.tsx`, `FooterCTA.tsx`, `SocialLinks.tsx` |
+| `src/components/hero/` | Active (Module 03) | `Hero.tsx`, `HeroStage.tsx`, `HeroBackground.tsx`, `HeroGrid.tsx`, `HeroStats.tsx`, `HeroStatItem.tsx`, `HeroLocation.tsx`, `HeroPhilosophy.tsx` |
+| `src/components/about/` | Active (Module 04) | `AboutSection.tsx`, `AboutStage.tsx`, `AboutHeading.tsx`, `AboutIntroduction.tsx`, `AboutVisual.tsx`, `AboutPhilosophy.tsx` |
+| `src/components/capabilities/` | Planned | Chapter 03 — Capabilities (`#capabilities`) |
+| `src/components/projects/` | Planned | Chapter 04 — Featured Projects (`#projects`) |
+| `src/components/experience/` | Planned | Chapter 05 — Experience (`#experience`) |
+| `src/components/education/` | Planned | Chapter 06 — Education (`#education`) |
+| `src/components/beyond-code/` | Planned | Chapter 07 — Beyond Code (`#beyond-code`) |
+| `src/components/resume/` | Planned | Chapter 08 — Resume (`#resume`) |
+| `src/components/contact/` | Planned | Chapter 09 — Contact (`#contact`) |
+| `src/data/` | Active (Module 02+) | `navigation.ts`; planned: `projects.ts`, `skills.ts`, `experience.ts`, `education.ts` |

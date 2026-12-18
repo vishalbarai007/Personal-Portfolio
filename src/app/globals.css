@@ -1,26 +1,457 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Map CSS design tokens into Tailwind CSS v4 utilities */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-accent-crimson: var(--color-accent-crimson);
+  --color-accent-crimson-hover: var(--color-accent-crimson-hover);
+  --color-border-subtle: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --font-display: var(--font-display-family);
+  --font-sans: var(--font-body-family);
+  --font-mono: var(--font-mono-family);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body-family);
+    text-rendering: optimizeLegibility;
+    /* Use clip instead of hidden so sticky & GSAP ScrollTrigger pins stay intact */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body-family);
+    line-height: var(--leading-body);
+    min-block-size: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-crimson);
+    color: var(--color-text-primary);
+  }
+
+  :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent-crimson);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  section#home,
+  section#about {
+    scroll-margin-top: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Native top-layer fullscreen menu dialog with scroll-chaining containment */
+.fullscreen-menu-dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.fullscreen-menu-dialog[open] {
+  display: block;
+}
+
+.fullscreen-menu-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.fullscreen-menu-dialog::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Signature left-to-right crimson hover wipe for FullScreenMenu rows */
+.menu-wipe-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.menu-wipe-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-accent-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 450ms var(--ease-editorial);
+}
+
+.menu-wipe-number,
+.menu-wipe-title,
+.menu-wipe-arrow {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 240ms var(--ease-editorial),
+    transform 360ms var(--ease-editorial);
+}
+
+.menu-wipe-number {
+  color: var(--color-accent-crimson);
+}
+
+.menu-wipe-title {
+  color: var(--color-text-primary);
+}
+
+.menu-wipe-arrow {
+  color: var(--color-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-wipe-row:hover .menu-wipe-bg {
+    transform: scaleX(1);
+  }
+
+  .menu-wipe-row:hover .menu-wipe-number,
+  .menu-wipe-row:hover .menu-wipe-title,
+  .menu-wipe-row:hover .menu-wipe-arrow {
+    color: var(--color-bg-primary);
+    transition-delay: 85ms, 0ms;
+  }
+
+  .menu-wipe-row:hover .menu-wipe-arrow {
+    transform: translate3d(4px, -4px, 0);
+  }
+}
+
+.menu-wipe-row:focus-visible .menu-wipe-bg {
+  transform: scaleX(1);
+}
+
+.menu-wipe-row:focus-visible .menu-wipe-number,
+.menu-wipe-row:focus-visible .menu-wipe-title,
+.menu-wipe-row:focus-visible .menu-wipe-arrow {
+  color: var(--color-bg-primary);
+}
+
+.menu-wipe-row:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: -2px;
+}
+
+/* Touch feedback without relying on sticky hover states */
+@media (hover: none) {
+  .menu-wipe-row:active .menu-wipe-bg {
+    transform: scaleX(1);
+    transition-duration: 180ms;
+  }
+
+  .menu-wipe-row:active .menu-wipe-number,
+  .menu-wipe-row:active .menu-wipe-title,
+  .menu-wipe-row:active .menu-wipe-arrow {
+    color: var(--color-bg-primary);
+  }
+}
+
+/* Editorial crimson wipe button for Footer primary CTA */
+.crimson-wipe-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.crimson-wipe-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-accent-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 420ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crimson-wipe-cta:hover .crimson-wipe-cta-bg {
+    transform: scaleX(1);
+  }
+
+  .crimson-wipe-cta:hover .crimson-wipe-cta-arrow {
+    transform: translate3d(4px, -4px, 0);
+  }
+}
+
+.crimson-wipe-cta:focus-visible .crimson-wipe-cta-bg {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-wipe-bg,
+  .crimson-wipe-cta-bg {
+    transition-duration: 0ms;
+  }
+
+  .menu-wipe-row:hover .menu-wipe-arrow,
+  .crimson-wipe-cta:hover .crimson-wipe-cta-arrow {
+    transform: none;
+  }
+}
+
+/* Visually hidden utility that reveals on focus/active (e.g., skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: var(--z-skip-link);
+  background-color: var(--color-accent-crimson);
+  color: var(--color-text-primary);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono-family);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Subtle editorial transition helper that respects prefers-reduced-motion */
+.editorial-transition {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-motion {
+    transition-property: transform, translate, rotate, scale, opacity, color, background-color, border-color;
+    transition-duration: 360ms;
+    transition-timing-function: var(--ease-editorial);
+  }
+}
+
+/* Smooth GPU-composited hamburger-to-close line transitions */
+.hamburger-line {
+  position: absolute;
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  background-color: var(--color-text-primary);
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition:
+    transform 420ms var(--ease-editorial),
+    opacity 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial);
+}
+
+.hamburger-line--top {
+  transform: translate3d(0, -6px, 0) rotate(0deg);
+}
+
+.hamburger-line--middle {
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0) scaleX(0.72);
+  opacity: 1;
+}
+
+.hamburger-line--bottom {
+  transform: translate3d(0, 6px, 0) rotate(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-toggle-btn:hover .hamburger-line--top {
+    transform: translate3d(3px, -6px, 0) rotate(0deg);
+  }
+
+  .menu-toggle-btn:hover .hamburger-line--middle {
+    transform: translate3d(0, 0, 0) scaleX(1);
+    background-color: var(--color-accent-crimson);
+  }
+
+  .menu-toggle-btn:hover .hamburger-line--bottom {
+    transform: translate3d(-2px, 6px, 0) rotate(0deg);
+  }
+}
+
+.menu-toggle-btn[data-open="true"] .hamburger-line--top {
+  transform: translate3d(0, 0, 0) rotate(45deg);
+}
+
+.menu-toggle-btn[data-open="true"] .hamburger-line--middle {
+  transform: translate3d(0, 0, 0) scaleX(0);
+  opacity: 0;
+}
+
+.menu-toggle-btn[data-open="true"] .hamburger-line--bottom {
+  transform: translate3d(0, 0, 0) rotate(-45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-toggle-btn[data-open="true"]:hover .hamburger-line--top {
+    transform: translate3d(0, 0, 0) rotate(45deg) scaleX(1.06);
+    background-color: var(--color-accent-crimson);
+  }
+
+  .menu-toggle-btn[data-open="true"]:hover .hamburger-line--bottom {
+    transform: translate3d(0, 0, 0) rotate(-45deg) scaleX(1.06);
+    background-color: var(--color-accent-crimson);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-line {
+    transition-duration: 0ms;
+  }
+}
+
+/* ==========================================================================
+   Chapter 00 — Hero Atmospheric Layers (Monochrome Scrim, Vignette & Grain)
+   ========================================================================== */
+
+/* Monochrome studio fallback backdrop when public/images/hero-background.jpg is not yet provided */
+.hero-fallback-canvas {
+  background-color: var(--color-bg-primary);
+  background-image:
+    radial-gradient(
+      ellipse 52% 68% at 68% 46%,
+      rgba(244, 242, 240, 0.085) 0%,
+      rgba(161, 161, 170, 0.03) 42%,
+      rgba(5, 5, 7, 0) 76%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(16, 16, 20, 0.35) 0%,
+      rgba(5, 5, 7, 0.96) 100%
+    );
+}
+
+/* Soft dark contrast overlay + atmospheric vignette preserving right-center visibility */
+.hero-atmosphere-overlay {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 7, 0.86) 0%,
+      rgba(5, 5, 7, 0.62) 38%,
+      rgba(5, 5, 7, 0.24) 70%,
+      rgba(5, 5, 7, 0.56) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 7, 0.62) 0%,
+      rgba(5, 5, 7, 0.14) 26%,
+      rgba(5, 5, 7, 0.18) 72%,
+      rgba(5, 5, 7, 0.88) 100%
+    ),
+    radial-gradient(
+      ellipse 90% 85% at 56% 48%,
+      rgba(5, 5, 7, 0) 44%,
+      rgba(5, 5, 7, 0.72) 100%
+    );
+}
+
+/* Ultra-subtle film grain texture rendered via lightweight inline data URI */
+.hero-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Synchronized bottom-to-top hover transitions for Hero statistics */
+.hero-stat-bar-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-text-primary);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+  transition: transform 440ms var(--ease-editorial);
+}
+
+.hero-stat-value {
+  color: transparent;
+  background-image: linear-gradient(
+    to top,
+    var(--color-accent-crimson) 0%,
+    var(--color-accent-crimson) 49.5%,
+    var(--color-text-primary) 50.5%,
+    var(--color-text-primary) 100%
+  );
+  background-size: 100% 220%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 440ms var(--ease-editorial);
+}
+
+.hero-stat-label {
+  color: transparent;
+  background-image: linear-gradient(
+    to top,
+    var(--color-accent-crimson) 0%,
+    var(--color-accent-crimson) 49.5%,
+    var(--color-text-secondary) 50.5%,
+    var(--color-text-secondary) 100%
+  );
+  background-size: 100% 220%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 440ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-stat-item:hover .hero-stat-bar-fill {
+    transform: scaleY(1);
+  }
+
+  .hero-stat-item:hover .hero-stat-value,
+  .hero-stat-item:hover .hero-stat-label {
+    background-position: 0% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stat-bar-fill,
+  .hero-stat-value,
+  .hero-stat-label {
+    transition-duration: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-stat-value,
+  .hero-stat-label {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+  }
 }

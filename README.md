@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Portfolio — Editorial Architecture
 
-## Getting Started
+Single-page, chapter-based developer portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS v4, and GSAP / ScrollTrigger.
 
-First, run the development server:
+## Development Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev       # Start local development server
+npm run lint      # Run ESLint checks
+npm run typecheck # Run strict TypeScript check (tsc --noEmit)
+npm run build     # Build optimized production output
+npm run start     # Serve production build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Replacing the Hero Background Image
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Place your monochrome or color hero photograph at:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+public/images/hero-background.jpg
+```
 
-## Learn More
+- **Recommended dimensions:** `2400 × 1600px` (minimum `1920 × 1080px`, landscape `16:9` or `3:2`).
+- **Format:** `.jpg`, `.webp`, or `.avif` (if using a different filename/extension, update `HERO_CONTENT.background.src` in `src/data/hero.ts`).
+- **Automatic detection:** No component edits are needed. `Hero.tsx` detects `public/images/hero-background.jpg` automatically and renders it with Next.js `<Image>` (`preload`, `fetchPriority="high"`), monochrome grading, contrast overlay, and vignette. Until supplied, an atmospheric dark monochrome fallback renders with zero missing-asset errors.
+- See `public/images/README.md` for focal-crop and composition notes.
 
-To learn more about Next.js, take a look at the following resources:
+## Updating Personal Data Placeholders
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Hero stats, location, and image config:** `src/data/hero.ts`
+- **Navigation links, social profiles, email, and copyright:** `src/data/navigation.ts`
