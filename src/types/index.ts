@@ -501,6 +501,7 @@ export interface EditorialFooterData {
   readonly location: string;
   readonly headlineLine1: string;
   readonly headlineLine2: string;
+  readonly signatureName: string;
   readonly exploreLabel: string;
   readonly backToTopLabel: string;
   readonly socials: readonly [

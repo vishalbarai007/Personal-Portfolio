@@ -4,8 +4,8 @@ import { GSAP_EASES } from "@/animations/animationHelpers";
 import { createMotionSafeContext } from "@/animations/gsapConfig";
 
 /**
- * Restrained one-shot entrance choreography for the redesigned minimal
- * editorial Footer ("THE NEXT CHAPTER.").
+ * Understated one-shot entrance choreography for the redesigned editorial
+ * Footer featuring the bottom-anchored oversized typographic signature.
  */
 export function initFooterAnimations(footerEl: HTMLElement | null): () => void {
   return createMotionSafeContext(
@@ -20,12 +20,18 @@ export function initFooterAnimations(footerEl: HTMLElement | null): () => void {
         "[data-footer-headline-line]",
       );
       const rows = footerEl.querySelectorAll<HTMLElement>("[data-footer-row]");
+      const signatureEl = footerEl.querySelector<HTMLElement>(
+        "[data-footer-signature]",
+      );
 
       if (prefersReducedMotion) {
-        ctxGsap.set([...meta, ...headlineLines, ...rows], {
-          clearProps: "all",
-          opacity: 1,
-        });
+        ctxGsap.set(
+          [...meta, ...headlineLines, ...rows, signatureEl].filter(Boolean),
+          {
+            clearProps: "all",
+            opacity: 1,
+          },
+        );
         return;
       }
 
@@ -60,12 +66,12 @@ export function initFooterAnimations(footerEl: HTMLElement | null): () => void {
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.78,
-            stagger: 0.1,
+            duration: 0.72,
+            stagger: 0.09,
             ease: GSAP_EASES.reveal,
             clearProps: "transform,opacity",
           },
-          0.1,
+          0.08,
         );
       }
 
@@ -78,6 +84,21 @@ export function initFooterAnimations(footerEl: HTMLElement | null): () => void {
             y: 0,
             duration: 0.5,
             stagger: 0.08,
+            clearProps: "transform,opacity",
+          },
+          0.22,
+        );
+      }
+
+      if (signatureEl) {
+        tl.fromTo(
+          signatureEl,
+          { opacity: 0, yPercent: 18 },
+          {
+            opacity: 1,
+            yPercent: 0,
+            duration: 0.9,
+            ease: "power3.out",
             clearProps: "transform,opacity",
           },
           0.28,

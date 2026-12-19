@@ -45,11 +45,13 @@ export default function HomePage() {
         {/* Chapter 07 — Resume / The Details. On Paper. (#resume, z-30 stacked panel) */}
         <ResumeSection />
 
-        {/* Final Sequence Beat 01 — Contact (#contact, z-40 stacked panel) */}
+        {/* Final Sequence Beat 01 — Quote Interlude (#quote-interlude) */}
+        <QuoteInterlude />
+
+        {/* Final Sequence Beat 02 — Contact (#contact, z-40 stacked panel) */}
         <ContactSection />
 
-        {/* Final Sequence Beat 02 — Quote Interlude (#quote-interlude) */}
-        <QuoteInterlude />
+        
       </main>
 
       {/* Final Sequence Beat 03 — Minimal Editorial Footer (#footer) */}

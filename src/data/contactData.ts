@@ -22,20 +22,20 @@ export const CONTACT_DATA: ContactData = {
   supportingCopy:
     "Have a project, an opportunity, or simply want to talk? My inbox is open.",
   ctaLabel: "LET'S TALK",
-  email: "your.email@example.com",
-  isEmailPlaceholder: true,
+  email: "vishalbaraiofficial02@gmail.com",
+  isEmailPlaceholder: false,
   socials: [
     {
       id: "github",
       label: "GITHUB",
-      url: null,
-      placeholderHint: "https://github.com/[your-handle]",
+      url: "https://github.com/vishalbarai007",
+      placeholderHint: "https://github.com/vishalbarai007",
     },
     {
       id: "linkedin",
       label: "LINKEDIN",
-      url: null,
-      placeholderHint: "https://linkedin.com/in/[your-handle]",
+      url: "https://www.linkedin.com/in/vishalbarai/",
+      placeholderHint: "https://www.linkedin.com/in/vishalbarai/",
     },
   ],
   footerSignature: "BUILT WITH CURIOSITY. DRIVEN BY POSSIBILITY.",

@@ -77,9 +77,9 @@ export function ResumePreview({
                   <div className="mt-2.5 flex flex-wrap gap-3 font-mono text-[8px] uppercase tracking-[0.12em] text-[#050507]/50">
                     <span>MUMBAI, INDIA</span>
                     <span>&middot;</span>
-                    <span>[EMAIL PLACEHOLDER]</span>
+                    <span>vishalbaraiofficial02@gmail.com</span>
                     <span>&middot;</span>
-                    <span>[PORTFOLIO / GITHUB]</span>
+                    <span>github.com/vishalbarai007</span>
                   </div>
                 </div>
 

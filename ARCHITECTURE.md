@@ -25,7 +25,7 @@
 | `src/hooks/` | Active (Module 01) | `useMediaQuery.ts`; planned: `useActiveSection.ts` |
 | `src/lib/` | Active (Module 01) | `constants.ts`, `utils.ts` |
 | `src/types/` | Active (Module 01–06) | `index.ts` |
-| `src/components/layout/` | Active (Module 02) | `Navbar.tsx`, `MenuToggle.tsx`, `FullScreenMenu.tsx`, `MenuLink.tsx`, `Footer.tsx`, `FooterHeadline.tsx`, `FooterCTA.tsx`, `SocialLinks.tsx` |
+| `src/components/layout/` | Active (Complete) | `Preloader.tsx`, `Navbar.tsx`, `MenuToggle.tsx`, `FullScreenMenu.tsx`, `MenuLink.tsx`, `Footer.tsx`, `FooterHeadline.tsx`, `FooterCTA.tsx`, `SocialLinks.tsx` |
 | `src/components/hero/` | Active (Module 03) | `Hero.tsx`, `HeroStage.tsx`, `HeroBackground.tsx`, `HeroGrid.tsx`, `HeroStats.tsx`, `HeroStatItem.tsx`, `HeroLocation.tsx`, `HeroPhilosophy.tsx` |
 | `src/components/about/` | Active (Module 04) | `AboutSection.tsx`, `AboutStage.tsx`, `AboutHeading.tsx`, `AboutIntroduction.tsx`, `AboutVisual.tsx`, `AboutPhilosophy.tsx` |
 | `src/components/capabilities/` | Active (Module 05) | `CapabilitiesSection.tsx`, `CapabilitiesStage.tsx`, `CapabilitiesHeader.tsx`, `CapabilityIndex.tsx`, `CapabilityRow.tsx`, `TechnologyMarquee.tsx`, `CapabilitiesClosingStatement.tsx` |

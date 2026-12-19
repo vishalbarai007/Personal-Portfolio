@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, IBM_Plex_Mono, Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
+import { Preloader } from "@/components/layout/Preloader";
 import { SITE_IDENTITY } from "@/lib/constants";
 import "./globals.css";
 
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${anton.variable} ${inter.variable} ${ibmPlexMono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col bg-bg-primary text-text-primary">
+        <Preloader />
         <a href="#main-content" className="skip-link visually-hidden">
           Skip to main content
         </a>

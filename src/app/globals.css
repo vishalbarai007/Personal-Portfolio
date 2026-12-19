@@ -18,6 +18,20 @@
 }
 
 @layer base {
+  :root {
+    --scrollbar-thumb: var(--color-accent-crimson);
+    --scrollbar-thumb-hover: #941727;
+    --scrollbar-track: var(--color-bg-primary);
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --scrollbar-thumb: var(--color-text-primary);
+      --scrollbar-thumb-hover: var(--color-text-primary);
+      --scrollbar-track: var(--color-bg-primary);
+    }
+  }
+
   html {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
@@ -683,5 +697,73 @@
 
   .experience-card-surface:hover {
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Global Custom Thin Crimson Scrollbar (Desktop & Tablet Viewports)
+   Mobile touch devices (< 768px) retain 100% native OS scrolling.
+   ========================================================================== */
+@media (min-width: 768px) {
+  /* Firefox standard scrollbar styling */
+  @supports (-moz-appearance: none) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+  }
+
+  /* Chromium, Edge, and Safari exact 5px dark editorial scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* ==========================================================================
+   Final Editorial Footer — Translucent Oversized Name Signature
+   ========================================================================== */
+.footer-signature-wordmark {
+  background-image: linear-gradient(
+    180deg,
+    rgba(244, 242, 240, 0.46) 0%,
+    rgba(185, 31, 50, 0.34) 50%,
+    rgba(185, 31, 50, 0.09) 85%,
+    rgba(5, 5, 7, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .footer-signature-wordmark {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
   }
 }

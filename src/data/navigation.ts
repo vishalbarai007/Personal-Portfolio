@@ -21,16 +21,16 @@ export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
   {
     id: "github",
     label: "GitHub",
-    href: null,
+    href: "https://github.com/vishalbarai007",
     external: true,
-    placeholderNote: "GitHub URL pending configuration",
+    placeholderNote: "Verified GitHub profile",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: null,
+    href: "https://www.linkedin.com/in/vishalbarai/",
     external: true,
-    placeholderNote: "LinkedIn URL pending configuration",
+    placeholderNote: "Verified LinkedIn profile",
   },
   {
     id: "instagram",
@@ -43,9 +43,9 @@ export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
   {
     id: "email",
     label: "Email",
-    href: null,
+    href: "mailto:vishalbaraiofficial02@gmail.com",
     external: false,
-    placeholderNote: "Email address pending configuration",
+    placeholderNote: "Verified email address",
   },
 ] as const;
 
