@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, IBM_Plex_Mono, Inter } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SITE_IDENTITY } from "@/lib/constants";
 import "./globals.css";
@@ -14,6 +13,7 @@ const anton = Anton({
 
 const inter = Inter({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -71,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   );

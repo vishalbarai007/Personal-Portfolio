@@ -21,7 +21,7 @@
 | :--- | :--- | :--- |
 | `src/styles/` | Active (Module 01) | `tokens.css` |
 | `src/components/ui/` | Active (Module 01) | `Container.tsx`, `SectionLabel.tsx`, `SectionHeading.tsx`, `Button.tsx` |
-| `src/animations/` | Active (Module 01–06) | `gsapConfig.ts`, `animationHelpers.ts`, `menuAnimations.ts`, `footerAnimations.ts`, `heroAnimations.ts`, `aboutAnimations.ts`, `capabilitiesAnimations.ts`, `projectsAnimations.ts` |
+| `src/animations/` | Active (Complete) | `gsapConfig.ts`, `animationHelpers.ts`, `menuAnimations.ts`, `footerAnimations.ts`, `heroAnimations.ts`, `aboutAnimations.ts`, `capabilitiesAnimations.ts`, `projectsAnimations.ts`, `experienceAnimations.ts`, `educationAnimations.ts`, `beyondCodeAnimations.ts`, `resumeAnimations.ts`, `contactAnimations.ts`, `quoteAnimations.ts` |
 | `src/hooks/` | Active (Module 01) | `useMediaQuery.ts`; planned: `useActiveSection.ts` |
 | `src/lib/` | Active (Module 01) | `constants.ts`, `utils.ts` |
 | `src/types/` | Active (Module 01–06) | `index.ts` |
@@ -30,9 +30,10 @@
 | `src/components/about/` | Active (Module 04) | `AboutSection.tsx`, `AboutStage.tsx`, `AboutHeading.tsx`, `AboutIntroduction.tsx`, `AboutVisual.tsx`, `AboutPhilosophy.tsx` |
 | `src/components/capabilities/` | Active (Module 05) | `CapabilitiesSection.tsx`, `CapabilitiesStage.tsx`, `CapabilitiesHeader.tsx`, `CapabilityIndex.tsx`, `CapabilityRow.tsx`, `TechnologyMarquee.tsx`, `CapabilitiesClosingStatement.tsx` |
 | `src/components/projects/` | Active (Module 06) | `ProjectsSection.tsx`, `ProjectsStage.tsx`, `ProjectsHeader.tsx`, `FeaturedProject.tsx`, `ProjectVisual.tsx`, `ProjectInformation.tsx`, `ProjectArchiveCTA.tsx`, `ProjectArchiveModal.tsx`, `ProjectCarousel.tsx`, `ArchiveProjectSlide.tsx`, `CarouselControls.tsx` |
-| `src/components/experience/` | Planned | Chapter 05 — Experience (`#experience`) |
-| `src/components/education/` | Planned | Chapter 06 — Education (`#education`) |
-| `src/components/beyond-code/` | Planned | Chapter 07 — Beyond Code (`#beyond-code`) |
-| `src/components/resume/` | Planned | Chapter 08 — Resume (`#resume`) |
-| `src/components/contact/` | Planned | Chapter 09 — Contact (`#contact`) |
-| `src/data/` | Active (Module 02+) | `navigation.ts`; planned: `projects.ts`, `skills.ts`, `experience.ts`, `education.ts` |
+| `src/components/experience/` | Active (Module 07) | `ExperienceSection.tsx`, `SignatureJourney.tsx`, `SignaturePath.tsx`, `SignaturePen.tsx`, `ExperienceMilestone.tsx`, `ExperienceTooltip.tsx`, `ExperienceArchiveBackdrop.tsx`, `ExperienceArchive.tsx`, `ExperienceCard.tsx` |
+| `src/components/education/` | Active (Module 08) | `EducationSection.tsx`, `EducationStage.tsx`, `EducationHeader.tsx`, `EducationMilestoneRow.tsx`, `AcademicArchiveCTA.tsx`, `AcademicArchiveModal.tsx` |
+| `src/components/beyond-code/` | Active (Module 09) | `BeyondCodeSection.tsx`, `BeyondCodeStage.tsx`, `BeyondCodeCover.tsx`, `BeyondCodeHorizontalSpreads.tsx`, `ThinkingMindSpread.tsx`, `MakerSpread.tsx`, `PerspectiveInsert.tsx`, `CultureSpread.tsx`, `MusicCorner.tsx`, `BeyondCodeClosing.tsx`, `EditorialImage.tsx` |
+| `src/components/resume/` | Active (Module 10) | `ResumeSection.tsx`, `ResumeStage.tsx`, `ResumePreview.tsx` |
+| `src/components/contact/` | Active (Module 11) | `ContactSection.tsx`, `ContactStage.tsx`, `ContactBackToTop.tsx` |
+| `src/components/quote/` | Active (Final Refinement) | `QuoteInterlude.tsx` |
+| `src/data/` | Active (Complete) | `navigation.ts`, `hero.ts`, `about.ts`, `skills.ts`, `projects.data.ts`, `experience.data.ts`, `signatureGeometry.ts`, `education.data.ts`, `beyondCodeData.ts`, `resume.data.ts`, `contactData.ts`, `quoteData.ts`, `footerData.ts` |

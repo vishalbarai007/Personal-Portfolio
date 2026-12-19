@@ -1,73 +1,59 @@
 import { AboutSection } from "@/components/about/AboutSection";
+import { BeyondCodeSection } from "@/components/beyond-code/BeyondCodeSection";
 import { CapabilitiesSection } from "@/components/capabilities/CapabilitiesSection";
+import { ContactSection } from "@/components/contact/ContactSection";
+import { EducationSection } from "@/components/education/EducationSection";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { Hero } from "@/components/hero/Hero";
+import { Footer } from "@/components/layout/Footer";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { CHAPTER_REGISTRY } from "@/lib/constants";
-
-const PLACEHOLDER_CHAPTERS = CHAPTER_REGISTRY.filter(
-  (chapter) =>
-    chapter.id !== "home" &&
-    chapter.id !== "about" &&
-    chapter.id !== "capabilities" &&
-    chapter.id !== "projects" &&
-    chapter.id !== "footer",
-);
+import { QuoteInterlude } from "@/components/quote/QuoteInterlude";
+import { ResumeSection } from "@/components/resume/ResumeSection";
 
 /**
  * Single-page chapter-based portfolio layout.
- * Chapters 00 (Hero) -> 01 (About) -> 02 (Capabilities) coordinate desktop overlaps,
- * followed by Chapter 03 (Selected Projects) and upcoming chapters in natural vertical scroll.
+ * Chapters 00 (Hero) -> 01 (About) -> 02 (Capabilities) -> 03 (Selected Projects)
+ * -> 04 (Experience: The Signature Journey) -> 05 (Education: The Foundation)
+ * -> 06 (Beyond Code: VOL. 01 The Human Edition) -> 07 (Resume: The Details. On Paper.)
+ * -> Final Ending Sequence: Contact -> Quote Interlude -> Minimal Editorial Footer.
  */
 export default function HomePage() {
   return (
-    <main className="flex-1">
-      {/* Opening Chapter Pair — Sticky Hero overlapped cleanly by opaque About on desktop */}
-      <div className="relative">
-        <Hero />
-        <AboutSection />
-      </div>
+    <>
+      <main id="main-content" className="flex-1">
+        {/* Opening Chapter Pair — Sticky Hero overlapped cleanly by opaque About on desktop */}
+        <div className="relative">
+          <Hero />
+          <AboutSection />
+        </div>
 
-      {/* Chapter 02 — Capabilities / Technical Manifesto (#capabilities, z-20) */}
-      <CapabilitiesSection />
+        {/* Chapter 02 — Capabilities / Technical Manifesto (#capabilities, z-20) */}
+        <CapabilitiesSection />
 
-      {/* Chapter 03 — Selected Works Exhibition & Archive (#projects, z-20) */}
-      <ProjectsSection />
+        {/* Chapter 03 — Selected Works Exhibition & Archive (#projects, z-20) */}
+        <ProjectsSection />
 
-      {/* 05–09 — Planned Chapter Sections */}
-      {PLACEHOLDER_CHAPTERS.map((chapter, index) => (
-        <section
-          key={chapter.id}
-          id={chapter.id}
-          className={`relative z-20 border-b border-border-subtle py-[var(--section-padding-block)] ${
-            index % 2 === 0 ? "bg-bg-secondary" : "bg-bg-primary"
-          }`}
-        >
-          <Container>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end">
-              <div className="md:col-span-7">
-                <SectionLabel index={chapter.index}>
-                  {chapter.targetModule}
-                </SectionLabel>
-                <SectionHeading as="h2" size="lg" className="mt-4">
-                  {chapter.title}
-                </SectionHeading>
-              </div>
+        {/* Chapter 04 — Experience / The Signature Journey (#experience, z-20) */}
+        <ExperienceSection />
 
-              <div className="md:col-span-5 md:text-right">
-                <p className="text-[length:var(--text-body-md)] text-text-secondary">
-                  {chapter.summary}
-                </p>
-                <p className="mt-3 font-mono text-[var(--text-label)] uppercase tracking-[var(--tracking-label)] text-text-secondary/75">
-                  Anchor Target: #{chapter.id}
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-      ))}
-    </main>
+        {/* Chapter 05 — Education / The Foundation (#education, z-20) */}
+        <EducationSection />
+
+        {/* Chapter 06 — Beyond Code / VOL. 01 The Human Edition (#beyond-code, z-20) */}
+        <BeyondCodeSection />
+
+        {/* Chapter 07 — Resume / The Details. On Paper. (#resume, z-30 stacked panel) */}
+        <ResumeSection />
+
+        {/* Final Sequence Beat 01 — Contact (#contact, z-40 stacked panel) */}
+        <ContactSection />
+
+        {/* Final Sequence Beat 02 — Quote Interlude (#quote-interlude) */}
+        <QuoteInterlude />
+      </main>
+
+      {/* Final Sequence Beat 03 — Minimal Editorial Footer (#footer) */}
+      <Footer />
+    </>
   );
 }

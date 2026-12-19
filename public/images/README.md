@@ -50,3 +50,26 @@ Drop real project screenshots into `public/images/projects/` matching the paths 
 
 - If you use `.png` or `.webp`, simply update the `image` field in `src/data/projects.data.ts`.
 - `ProjectsSection.tsx` checks file existence automatically; missing screenshots render clean editorial exhibition plates with zero `404` console errors.
+
+---
+
+# Beyond Code Magazine Assets (`public/images/beyond-code/`)
+
+All temporary placeholder photographs for Module 09 (`VOL. 01 — THE HUMAN EDITION`) are centralized in `src/data/beyondCodeData.ts` (`BEYOND_CODE_ASSETS`). Swap any file in-place keeping the same filename, or update its `src` path in `src/data/beyondCodeData.ts`:
+
+| Spread / Slot | Placeholder Path | Recommended Ratio |
+| :--- | :--- | :--- |
+| Opening Cover | `public/images/beyond-code/cover-editorial.jpg` | `16:9` |
+| Spread 01 — Outdoors (Main) | `public/images/beyond-code/outdoors-mountain-wide.jpg` | `16:10` / `16:9` |
+| Spread 01 — Outdoors (Inset) | `public/images/beyond-code/outdoors-camp-inset.jpg` | `3:4` |
+| Spread 02 — Discipline (Main) | `public/images/beyond-code/discipline-boxing-main.jpg` | `3:4` |
+| Spread 02 — Discipline (Inset) | `public/images/beyond-code/discipline-badminton-inset.jpg` | `4:3` |
+| Spread 03 — Thinking Mind (Main) | `public/images/beyond-code/mind-chess-books.jpg` | `3:4` |
+| Spread 03 — Rubik's Cube | `public/images/beyond-code/mind-rubiks-cube.jpg` | `1:1` |
+| Spread 04 — Maker (Main) | `public/images/beyond-code/maker-woodwork-main.jpg` | `16:9` |
+| Spread 04 — Maker (Inset) | `public/images/beyond-code/maker-sketch-inset.jpg` | `3:4` |
+| Spread 05 — Culture (Main) | `public/images/beyond-code/culture-cinema-main.jpg` | `16:9` / `21:9` |
+| Music Corner — Artwork | `public/images/beyond-code/culture-vinyl-music.svg` | `1:1` |
+
+- For **People Who Shape My Perspective**, add approved portrait paths to `perspectivePeople[].portraitSrc` in `src/data/beyondCodeData.ts`.
+- For **On Repeat**, paste a real Spotify playlist URL into `music.spotifyPlaylistUrl` in `src/data/beyondCodeData.ts`.

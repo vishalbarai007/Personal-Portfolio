@@ -206,8 +206,8 @@ export const SIGNATURE_MILESTONES: readonly SignatureMilestone[] = [
     subtitle: "INDEPENDENT DELIVERY",
     meta: "WEB & FULL-STACK",
     countBadge: "04",
-    progress: 0.34,
-    placement: "bottom",
+    progress: 0.32,
+    placement: "top",
   },
   {
     id: "ms-hackathon-wins",
@@ -217,8 +217,8 @@ export const SIGNATURE_MILESTONES: readonly SignatureMilestone[] = [
     subtitle: "COMPETITIVE BUILDING",
     meta: "RAPID PROTOTYPING",
     countBadge: "04",
-    progress: 0.56,
-    placement: "top",
+    progress: 0.48,
+    placement: "right",
   },
   {
     id: "ms-competitions",
@@ -228,7 +228,7 @@ export const SIGNATURE_MILESTONES: readonly SignatureMilestone[] = [
     subtitle: "TEAM ENGINEERING",
     meta: "COLLABORATIVE EVENTS",
     countBadge: "04",
-    progress: 0.76,
+    progress: 0.65,
     placement: "bottom",
   },
   {
@@ -237,10 +237,10 @@ export const SIGNATURE_MILESTONES: readonly SignatureMilestone[] = [
     categoryLabel: "THE ARCHIVE",
     title: "14 MARKED MILESTONES",
     subtitle: "FULL EXPERIENCE RECORD",
-    meta: "EXPLORE BELOW",
+    meta: "EXPLORE ARCHIVE",
     countBadge: "14",
-    progress: 0.985,
-    placement: "top",
+    progress: 0.97,
+    placement: "bottom",
   },
 ] as const;
 

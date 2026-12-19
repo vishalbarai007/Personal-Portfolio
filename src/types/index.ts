@@ -225,12 +225,292 @@ export interface ExperienceItem {
   readonly achievements: readonly string[];
 }
 
+export interface EducationRecord {
+  readonly id: "undergraduate" | "higher-secondary" | "secondary";
+  readonly index: "01" | "02" | "03";
+  readonly levelLabel: string;
+  readonly qualification: string;
+  readonly discipline?: string;
+  readonly institution?: string;
+  readonly location?: string;
+  readonly period?: string;
+  readonly details?: string;
+  /** Populate only with a verified institutional URL; omitted when absent. */
+  readonly url?: string;
+  readonly isPrimary?: boolean;
+}
+
+export interface AcademicAchievementItem {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer?: string;
+  readonly year?: string;
+  readonly description?: string;
+  readonly url?: string;
+}
+
+export interface AcademicProjectItem {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly technologies: readonly string[];
+  readonly context?: string;
+  readonly url?: string;
+}
+
+export interface AcademicCertificationItem {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  readonly completionDate?: string;
+  readonly credentialUrl?: string;
+}
+
+export interface CourseworkGroup {
+  readonly id: string;
+  readonly domain: string;
+  readonly subjects: readonly string[];
+}
+
+export interface AcademicArchiveData {
+  readonly achievements: readonly AcademicAchievementItem[];
+  readonly academicProjects: readonly AcademicProjectItem[];
+  readonly certifications: readonly AcademicCertificationItem[];
+  readonly coursework: readonly CourseworkGroup[];
+}
+
+export interface EducationSectionContent {
+  readonly sectionIndex: string;
+  readonly sectionLabel: string;
+  readonly rightLabel: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly introSentence: string;
+  readonly archiveCtaLabel: string;
+  readonly archiveCtaKicker: string;
+  readonly archiveCtaSubcopy: string;
+  readonly modalKicker: string;
+  readonly modalHeading: string;
+  readonly modalSubcopy: string;
+}
+
 export interface EducationItem {
   readonly id: string;
   readonly degree: string;
   readonly institution: string;
   readonly period: string;
   readonly details?: readonly string[];
+}
+
+export interface EditorialPhotoAsset {
+  readonly id: string;
+  /** Path under public/images/beyond-code/ — replace file or path to swap photography */
+  readonly src: string;
+  readonly alt: string;
+  readonly caption: string;
+  readonly frameNumber: string;
+  readonly isPlaceholder: boolean;
+}
+
+export interface EditorialNoteItem {
+  readonly id: string;
+  readonly label: string;
+  readonly title: string;
+  readonly description: string;
+  readonly isPlaceholder?: boolean;
+}
+
+export interface BeyondCodeCoverContent {
+  readonly sectionIndex: string;
+  readonly sectionLabel: string;
+  readonly volumeLabel: string;
+  readonly issueMeta: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly supportingCopy: string;
+  readonly coverPhoto: EditorialPhotoAsset;
+  readonly insetPhoto: EditorialPhotoAsset;
+}
+
+export interface BeyondCodeSpreadBase {
+  readonly id: string;
+  readonly spreadNumber: string;
+  readonly folioLabel: string;
+  readonly headline: string;
+  readonly subtitle: string;
+  readonly entries: readonly EditorialNoteItem[];
+}
+
+export interface OutdoorsSpreadData extends BeyondCodeSpreadBase {
+  readonly primaryPhoto: EditorialPhotoAsset;
+  readonly secondaryPhoto: EditorialPhotoAsset;
+}
+
+export interface DisciplineSpreadData extends BeyondCodeSpreadBase {
+  readonly primaryPhoto: EditorialPhotoAsset;
+  readonly secondaryPhoto: EditorialPhotoAsset;
+}
+
+export interface ThinkingMindSpreadData extends BeyondCodeSpreadBase {
+  readonly primaryPhoto: EditorialPhotoAsset;
+  readonly cubePhoto: EditorialPhotoAsset;
+  readonly rubiksFeature: {
+    readonly dimensions: string;
+    readonly metric: string;
+    readonly caption: string;
+    readonly isPlaceholder: boolean;
+  };
+}
+
+export interface MakerSpreadData extends BeyondCodeSpreadBase {
+  readonly primaryPhoto: EditorialPhotoAsset;
+  readonly secondaryPhoto: EditorialPhotoAsset;
+}
+
+export interface CultureSpreadData extends BeyondCodeSpreadBase {
+  readonly primaryPhoto: EditorialPhotoAsset;
+}
+
+export interface PerspectivePersonItem {
+  readonly id: string;
+  readonly index: string;
+  readonly name: string;
+  readonly monogram: string;
+  readonly fieldLabel: string;
+  /** Populate with an approved portrait path under public/images/beyond-code/ when ready */
+  readonly portraitSrc: string | null;
+  readonly portraitAlt: string;
+  readonly description: string;
+  readonly externalUrl: string | null;
+  readonly isPlaceholder: boolean;
+}
+
+export interface MusicCornerData {
+  readonly heading: string;
+  readonly supportingLine: string;
+  readonly genreNote: string;
+  /**
+   * Paste a real Spotify playlist URL (e.g. "https://open.spotify.com/playlist/...")
+   * to render the official non-autoplay Spotify embed automatically.
+   */
+  readonly spotifyPlaylistUrl: string | null;
+  readonly placeholderPlaylistTitle: string;
+  readonly placeholderTracks: readonly {
+    readonly index: string;
+    readonly title: string;
+    readonly mood: string;
+  }[];
+  readonly artwork: EditorialPhotoAsset;
+}
+
+export interface BeyondCodeClosingData {
+  readonly kicker: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly colophon: string;
+  readonly collagePhotos: readonly EditorialPhotoAsset[];
+}
+
+export interface BeyondCodeData {
+  readonly cover: BeyondCodeCoverContent;
+  readonly outdoors: OutdoorsSpreadData;
+  readonly discipline: DisciplineSpreadData;
+  readonly thinkingMind: ThinkingMindSpreadData;
+  readonly maker: MakerSpreadData;
+  readonly culture: CultureSpreadData;
+  readonly perspectiveHeading: string;
+  readonly perspectiveSubcopy: string;
+  readonly perspectivePeople: readonly PerspectivePersonItem[];
+  readonly music: MusicCornerData;
+  readonly closing: BeyondCodeClosingData;
+}
+
+export interface ResumeAssetConfig {
+  /** Public path (e.g. "/resume/vishal-barai-resume.pdf") or verified HTTPS URL */
+  readonly filePath: string;
+  /** Filename suggested when the visitor downloads the PDF */
+  readonly downloadFilename: string;
+  /** Optional static preview image path (e.g. "/resume/resume-preview.png") */
+  readonly previewImagePath?: string;
+  readonly formatLabel: string;
+  readonly documentTypeLabel: string;
+  readonly pagesLabel: string;
+}
+
+export interface ResumeSectionContent {
+  readonly sectionIndex: string;
+  readonly sectionLabel: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly description: string;
+  readonly supportingLine: string;
+  readonly downloadLabel: string;
+  readonly viewLabel: string;
+  readonly sampleStamp: string;
+  readonly unavailableNote: string;
+  readonly asset: ResumeAssetConfig;
+}
+
+export interface ContactSocialItem {
+  readonly id: "github" | "linkedin";
+  readonly label: string;
+  /** Set to your verified https:// profile URL when ready; null renders a non-broken placeholder state */
+  readonly url: string | null;
+  readonly placeholderHint: string;
+}
+
+export interface ContactData {
+  readonly sectionIndex: string;
+  readonly sectionLabel: string;
+  readonly location?: string;
+  readonly headline: {
+    readonly line1: string;
+    readonly line2: string;
+    readonly line3: string;
+  };
+  readonly supportingCopy: string;
+  readonly ctaLabel: string;
+  /** Centralized placeholder email — replace with your real email to activate mailto: */
+  readonly email: string;
+  readonly isEmailPlaceholder: boolean;
+  readonly socials: readonly [ContactSocialItem, ContactSocialItem];
+  readonly footerSignature: string;
+  readonly copyrightOwner: string;
+  readonly copyrightYear: number;
+  readonly backToTopLabel: string;
+}
+
+export interface QuoteInterludeData {
+  readonly label?: string;
+  readonly line1: string;
+  readonly line2: string;
+  readonly author: string;
+}
+
+export interface FooterSocialEntry {
+  readonly id: "github" | "linkedin" | "email";
+  readonly label: string;
+  /** Populate with verified https:// URL (or email address for email); null displays non-clickable placeholderLabel */
+  readonly href: string | null;
+  readonly isExternal: boolean;
+  readonly placeholderLabel: string;
+}
+
+export interface EditorialFooterData {
+  readonly topLeftLabel: string;
+  readonly location: string;
+  readonly headlineLine1: string;
+  readonly headlineLine2: string;
+  readonly exploreLabel: string;
+  readonly backToTopLabel: string;
+  readonly socials: readonly [
+    FooterSocialEntry,
+    FooterSocialEntry,
+    FooterSocialEntry,
+  ];
+  readonly copyrightYear: number;
+  readonly ownerName: string;
+  readonly closingSignature: string;
 }
 
 export interface DesignTokenSwatch {

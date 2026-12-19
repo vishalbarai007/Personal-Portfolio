@@ -1,135 +1,86 @@
 "use client";
 
-import { createMotionSafeContext } from "@/animations/gsapConfig";
 import { GSAP_EASES } from "@/animations/animationHelpers";
+import { createMotionSafeContext } from "@/animations/gsapConfig";
 
 /**
- * Initializes scroll-triggered editorial reveal choreography for the Footer chapter.
- * Uses createMotionSafeContext so prefers-reduced-motion users immediately see
- * static final states and all ScrollTriggers revert cleanly on unmount.
+ * Restrained one-shot entrance choreography for the redesigned minimal
+ * editorial Footer ("THE NEXT CHAPTER.").
  */
 export function initFooterAnimations(footerEl: HTMLElement | null): () => void {
   return createMotionSafeContext(
     footerEl,
-    ({ gsap, prefersReducedMotion }) => {
+    ({ gsap: ctxGsap, prefersReducedMotion }) => {
       if (!footerEl) {
         return;
       }
 
-      const topMeta = footerEl.querySelectorAll<HTMLElement>("[data-footer-meta]");
-      const headlineWords = footerEl.querySelectorAll<HTMLElement>(
-        "[data-footer-word]",
+      const meta = footerEl.querySelectorAll<HTMLElement>("[data-footer-meta]");
+      const headlineLines = footerEl.querySelectorAll<HTMLElement>(
+        "[data-footer-headline-line]",
       );
-      const copyBlock = footerEl.querySelector<HTMLElement>("[data-footer-copy]");
-      const ctaBlock = footerEl.querySelector<HTMLElement>("[data-footer-cta]");
-      const bottomRule = footerEl.querySelector<HTMLElement>("[data-footer-rule]");
-      const bottomItems = footerEl.querySelectorAll<HTMLElement>(
-        "[data-footer-bottom]",
-      );
+      const rows = footerEl.querySelectorAll<HTMLElement>("[data-footer-row]");
 
       if (prefersReducedMotion) {
-        gsap.set(
-          [
-            ...topMeta,
-            ...headlineWords,
-            copyBlock,
-            ctaBlock,
-            bottomRule,
-            ...bottomItems,
-          ].filter(Boolean),
-          { clearProps: "all", opacity: 1 },
-        );
+        ctxGsap.set([...meta, ...headlineLines, ...rows], {
+          clearProps: "all",
+          opacity: 1,
+        });
         return;
       }
 
-      const timeline = gsap.timeline({
+      const tl = ctxGsap.timeline({
         defaults: { ease: GSAP_EASES.editorial },
         scrollTrigger: {
           trigger: footerEl,
-          start: "top 80%",
+          start: "top 86%",
           once: true,
+          invalidateOnRefresh: true,
         },
       });
 
-      if (topMeta.length > 0) {
-        timeline.from(
-          topMeta,
+      if (meta.length > 0) {
+        tl.fromTo(
+          meta,
+          { opacity: 0, y: 10 },
           {
-            opacity: 0,
-            y: 12,
+            opacity: 1,
+            y: 0,
             duration: 0.45,
-            stagger: 0.08,
-            clearProps: "transform",
+            clearProps: "transform,opacity",
           },
           0,
         );
       }
 
-      if (headlineWords.length > 0) {
-        timeline.from(
-          headlineWords,
+      if (headlineLines.length > 0) {
+        tl.fromTo(
+          headlineLines,
+          { yPercent: 105, opacity: 0 },
           {
-            yPercent: 112,
-            opacity: 0,
-            duration: 0.82,
-            stagger: 0.055,
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.1,
             ease: GSAP_EASES.reveal,
-            clearProps: "transform",
+            clearProps: "transform,opacity",
           },
           0.1,
         );
       }
 
-      if (copyBlock) {
-        timeline.from(
-          copyBlock,
+      if (rows.length > 0) {
+        tl.fromTo(
+          rows,
+          { opacity: 0, y: 12 },
           {
-            opacity: 0,
-            y: 18,
-            duration: 0.55,
-            clearProps: "transform",
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            clearProps: "transform,opacity",
           },
-          0.42,
-        );
-      }
-
-      if (ctaBlock) {
-        timeline.from(
-          ctaBlock,
-          {
-            opacity: 0,
-            y: 18,
-            duration: 0.55,
-            clearProps: "transform",
-          },
-          0.52,
-        );
-      }
-
-      if (bottomRule) {
-        timeline.from(
-          bottomRule,
-          {
-            scaleX: 0,
-            transformOrigin: "left center",
-            duration: 0.65,
-            clearProps: "transform",
-          },
-          0.58,
-        );
-      }
-
-      if (bottomItems.length > 0) {
-        timeline.from(
-          bottomItems,
-          {
-            opacity: 0,
-            y: 12,
-            duration: 0.45,
-            stagger: 0.06,
-            clearProps: "transform",
-          },
-          0.66,
+          0.28,
         );
       }
     },

@@ -52,7 +52,11 @@
 
   section#home,
   section#about,
-  section#capabilities {
+  section#capabilities,
+  section#experience,
+  section#beyond-code,
+  section#resume,
+  section#contact {
     scroll-margin-top: 0;
   }
 }
@@ -618,6 +622,66 @@
   }
 
   .project-exhibition-item:hover .project-visual-media {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Chapter 04 — Experience Section (The Signature Journey & Archive)
+   ========================================================================== */
+
+@keyframes signature-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0.22;
+  }
+}
+
+.signature-dot-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-dot-ring {
+    animation: signature-dot-pulse 2.6s var(--ease-editorial) infinite;
+  }
+}
+
+.experience-card-surface {
+  transition:
+    border-color 260ms var(--ease-editorial),
+    background-color 260ms var(--ease-editorial),
+    transform 320ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-card-surface:hover {
+    border-color: var(--color-border-strong);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.experience-archive-vignette {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 50%,
+    rgba(5, 5, 7, 0.94) 0%,
+    rgba(5, 5, 7, 0.76) 55%,
+    rgba(5, 5, 7, 0.34) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card-surface {
+    transition-property: border-color, background-color;
+  }
+
+  .experience-card-surface:hover {
     transform: none;
   }
 }

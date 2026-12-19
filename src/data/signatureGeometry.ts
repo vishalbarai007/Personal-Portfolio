@@ -51,3 +51,19 @@ export const SIGNATURE_GUIDE_SEGMENTS: readonly SignatureGuideSegment[] = [
 
 export const SIGNATURE_START_POINT = { x: 118, y: 128 } as const;
 export const SIGNATURE_END_POINT = { x: 1801, y: 628 } as const;
+
+/**
+ * Deterministic fallback coordinates in 1920x1080 space for each normalized progress
+ * value so SSR and initial hydration place milestone dots accurately before DOM
+ * SVG `getPointAtLength()` measurement runs on the client.
+ */
+export const SIGNATURE_FALLBACK_WAYPOINTS: Readonly<
+  Record<string, { readonly x: number; readonly y: number }>
+> = {
+  "ms-doable": { x: 118, y: 128 },
+  "ms-internship-02": { x: 388, y: 852 },
+  "ms-freelance": { x: 769, y: 523 },
+  "ms-hackathon-wins": { x: 1025, y: 232 },
+  "ms-competitions": { x: 1221, y: 715 },
+  "ms-complete": { x: 1695, y: 818 },
+} as const;
