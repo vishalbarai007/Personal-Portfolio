@@ -94,8 +94,8 @@ export const CHAPTER_REGISTRY: readonly ChapterMeta[] = [
     title: "Capabilities",
     summary:
       "Development, Problem Solving, System Architecture, and Communication.",
-    status: "planned",
-    targetModule: "Upcoming Module",
+    status: "complete",
+    targetModule: "Module 05",
   },
   {
     id: "projects",
@@ -103,8 +103,8 @@ export const CHAPTER_REGISTRY: readonly ChapterMeta[] = [
     title: "Featured Projects",
     summary:
       "Selected systems with editorial visuals, architecture notes, stack, and links.",
-    status: "planned",
-    targetModule: "Upcoming Module",
+    status: "complete",
+    targetModule: "Module 06",
   },
   {
     id: "experience",

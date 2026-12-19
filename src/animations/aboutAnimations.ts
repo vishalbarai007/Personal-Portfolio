@@ -201,5 +201,30 @@ export function initAboutAnimations(aboutEl: HTMLElement | null): () => void {
         );
       }
     }
+
+    // 4. Desktop-only overlap hold: once the bottom of About reaches the bottom of
+    // the viewport, hold About in place (pinSpacing: false — zero scroll delay) while
+    // the opaque Capabilities chapter (z-20) rises upward and progressively covers it.
+    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+    const capabilitiesEl = document.getElementById("capabilities");
+    const aboutInner = aboutEl.firstElementChild as HTMLElement | null;
+
+    if (isDesktop && capabilitiesEl) {
+      gsap.to(aboutInner ?? aboutEl, {
+        opacity: 0.35,
+        y: -24,
+        ease: GSAP_EASES.linear,
+        scrollTrigger: {
+          trigger: aboutEl,
+          start: "bottom bottom",
+          endTrigger: capabilitiesEl,
+          end: "top top",
+          pin: aboutEl,
+          pinSpacing: false,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
   });
 }

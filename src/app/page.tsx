@@ -1,5 +1,7 @@
 import { AboutSection } from "@/components/about/AboutSection";
+import { CapabilitiesSection } from "@/components/capabilities/CapabilitiesSection";
 import { Hero } from "@/components/hero/Hero";
+import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -9,14 +11,15 @@ const PLACEHOLDER_CHAPTERS = CHAPTER_REGISTRY.filter(
   (chapter) =>
     chapter.id !== "home" &&
     chapter.id !== "about" &&
+    chapter.id !== "capabilities" &&
+    chapter.id !== "projects" &&
     chapter.id !== "footer",
 );
 
 /**
  * Single-page chapter-based portfolio layout.
- * Chapters 00 (Hero) and 01 (About) share a relative wrapper so the opaque About
- * chapter smoothly overlaps the sticky desktop Hero before scrolling naturally into
- * upcoming chapters.
+ * Chapters 00 (Hero) -> 01 (About) -> 02 (Capabilities) coordinate desktop overlaps,
+ * followed by Chapter 03 (Selected Projects) and upcoming chapters in natural vertical scroll.
  */
 export default function HomePage() {
   return (
@@ -27,12 +30,18 @@ export default function HomePage() {
         <AboutSection />
       </div>
 
-      {/* 03–09 — Planned Chapter Sections */}
+      {/* Chapter 02 — Capabilities / Technical Manifesto (#capabilities, z-20) */}
+      <CapabilitiesSection />
+
+      {/* Chapter 03 — Selected Works Exhibition & Archive (#projects, z-20) */}
+      <ProjectsSection />
+
+      {/* 05–09 — Planned Chapter Sections */}
       {PLACEHOLDER_CHAPTERS.map((chapter, index) => (
         <section
           key={chapter.id}
           id={chapter.id}
-          className={`relative z-10 border-b border-border-subtle py-[var(--section-padding-block)] ${
+          className={`relative z-20 border-b border-border-subtle py-[var(--section-padding-block)] ${
             index % 2 === 0 ? "bg-bg-secondary" : "bg-bg-primary"
           }`}
         >

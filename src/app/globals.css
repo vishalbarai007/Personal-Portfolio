@@ -51,7 +51,8 @@
   }
 
   section#home,
-  section#about {
+  section#about,
+  section#capabilities {
     scroll-margin-top: 0;
   }
 }
@@ -453,5 +454,170 @@
     -webkit-background-clip: border-box;
     background-clip: border-box;
     color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Chapter 02 — Capabilities Index Interactions & Editorial Marquee
+   ========================================================================== */
+
+.capability-row-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background-color: var(--color-accent-crimson);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+  transition: transform 380ms var(--ease-editorial);
+}
+
+.capability-row[data-expanded="true"] .capability-row-bar {
+  transform: scaleY(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capability-row:hover .capability-row-bar {
+    transform: scaleY(1);
+  }
+}
+
+.capability-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-editorial);
+}
+
+.capability-disclosure[data-expanded="true"] {
+  grid-template-rows: 1fr;
+}
+
+.capability-disclosure-inner {
+  overflow: hidden;
+}
+
+@keyframes capabilities-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.capabilities-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capabilities-marquee-track {
+    animation: capabilities-marquee 34s linear infinite;
+  }
+
+  .capabilities-marquee:hover .capabilities-marquee-track,
+  .capabilities-marquee:focus-within .capabilities-marquee-track,
+  .capabilities-marquee[data-paused="true"] .capabilities-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-row-bar,
+  .capability-disclosure {
+    transition-duration: 0ms;
+  }
+
+  .capabilities-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .capabilities-marquee-duplicate {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Chapter 03 — Selected Works Exhibition & Project Archive Modal
+   ========================================================================== */
+
+.project-visual-media {
+  will-change: transform;
+  transition: transform 620ms var(--ease-editorial);
+}
+
+.project-visual-accent {
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 460ms var(--ease-editorial);
+}
+
+.archive-cta-underline {
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 420ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-exhibition-item:hover .project-visual-media {
+    transform: scale(1.03);
+  }
+
+  .project-exhibition-item:hover .project-visual-accent {
+    transform: scaleX(1);
+  }
+
+  .archive-cta-trigger:hover .archive-cta-underline {
+    transform: scaleX(1);
+  }
+}
+
+.archive-cta-trigger:focus-visible .archive-cta-underline {
+  transform: scaleX(1);
+}
+
+/* Fullscreen native <dialog> for Project Archive */
+.project-archive-dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.project-archive-dialog[open] {
+  display: block;
+}
+
+.project-archive-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.project-archive-dialog::backdrop {
+  background: rgba(5, 5, 7, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual-media,
+  .project-visual-accent,
+  .archive-cta-underline {
+    transition-duration: 0ms;
+  }
+
+  .project-exhibition-item:hover .project-visual-media {
+    transform: none;
   }
 }

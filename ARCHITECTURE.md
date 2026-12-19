@@ -21,15 +21,15 @@
 | :--- | :--- | :--- |
 | `src/styles/` | Active (Module 01) | `tokens.css` |
 | `src/components/ui/` | Active (Module 01) | `Container.tsx`, `SectionLabel.tsx`, `SectionHeading.tsx`, `Button.tsx` |
-| `src/animations/` | Active (Module 01–04) | `gsapConfig.ts`, `animationHelpers.ts`, `menuAnimations.ts`, `footerAnimations.ts`, `heroAnimations.ts`, `aboutAnimations.ts` |
+| `src/animations/` | Active (Module 01–06) | `gsapConfig.ts`, `animationHelpers.ts`, `menuAnimations.ts`, `footerAnimations.ts`, `heroAnimations.ts`, `aboutAnimations.ts`, `capabilitiesAnimations.ts`, `projectsAnimations.ts` |
 | `src/hooks/` | Active (Module 01) | `useMediaQuery.ts`; planned: `useActiveSection.ts` |
 | `src/lib/` | Active (Module 01) | `constants.ts`, `utils.ts` |
-| `src/types/` | Active (Module 01–04) | `index.ts` |
+| `src/types/` | Active (Module 01–06) | `index.ts` |
 | `src/components/layout/` | Active (Module 02) | `Navbar.tsx`, `MenuToggle.tsx`, `FullScreenMenu.tsx`, `MenuLink.tsx`, `Footer.tsx`, `FooterHeadline.tsx`, `FooterCTA.tsx`, `SocialLinks.tsx` |
 | `src/components/hero/` | Active (Module 03) | `Hero.tsx`, `HeroStage.tsx`, `HeroBackground.tsx`, `HeroGrid.tsx`, `HeroStats.tsx`, `HeroStatItem.tsx`, `HeroLocation.tsx`, `HeroPhilosophy.tsx` |
 | `src/components/about/` | Active (Module 04) | `AboutSection.tsx`, `AboutStage.tsx`, `AboutHeading.tsx`, `AboutIntroduction.tsx`, `AboutVisual.tsx`, `AboutPhilosophy.tsx` |
-| `src/components/capabilities/` | Planned | Chapter 03 — Capabilities (`#capabilities`) |
-| `src/components/projects/` | Planned | Chapter 04 — Featured Projects (`#projects`) |
+| `src/components/capabilities/` | Active (Module 05) | `CapabilitiesSection.tsx`, `CapabilitiesStage.tsx`, `CapabilitiesHeader.tsx`, `CapabilityIndex.tsx`, `CapabilityRow.tsx`, `TechnologyMarquee.tsx`, `CapabilitiesClosingStatement.tsx` |
+| `src/components/projects/` | Active (Module 06) | `ProjectsSection.tsx`, `ProjectsStage.tsx`, `ProjectsHeader.tsx`, `FeaturedProject.tsx`, `ProjectVisual.tsx`, `ProjectInformation.tsx`, `ProjectArchiveCTA.tsx`, `ProjectArchiveModal.tsx`, `ProjectCarousel.tsx`, `ArchiveProjectSlide.tsx`, `CarouselControls.tsx` |
 | `src/components/experience/` | Planned | Chapter 05 — Experience (`#experience`) |
 | `src/components/education/` | Planned | Chapter 06 — Education (`#education`) |
 | `src/components/beyond-code/` | Planned | Chapter 07 — Beyond Code (`#beyond-code`) |
