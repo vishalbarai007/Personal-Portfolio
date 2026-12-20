@@ -18,7 +18,7 @@ export const ABOUT_CONTENT: AboutContent = {
     "Much of my time goes into exploring AI, modern web technologies, and new engineering tools through hands-on experimentation. I learn best by building real solutions, testing assumptions, and iterating until the work feels solid.",
   ],
   visual: {
-    portraitSrc: "/images/about-portrait.jpg",
+    portraitSrc: "/images/about-portrait.png",
     portraitAlt: "Monochrome editorial portrait",
     caption: "CURRENTLY BUILDING / ALWAYS LEARNING",
     editionTag: "CHAPTER 01 // PROFILE",

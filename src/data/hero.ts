@@ -22,13 +22,13 @@ export const HERO_CONTENT: HeroContent = {
     },
     {
       id: "projects-built",
-      value: "12+",
+      value: "24+",
       label: "PROJECTS BUILT",
       isPlaceholder: true,
     },
     {
       id: "technologies",
-      value: "05+",
+      value: "17+",
       label: "TECHNOLOGIES",
       isPlaceholder: true,
     },

@@ -37,7 +37,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       "Travel and trekking platform for discovering routes and planning outdoor trips.",
     technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    image: "/images/projects/adventurer.jpg",
+    image: "/images/projects/adventurer.png",
     imageAlt: "Adventurer travel and trekking platform preview",
     aspectClassName: "aspect-[16/9]",
     githubUrl: null,
