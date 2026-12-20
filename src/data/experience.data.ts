@@ -27,17 +27,17 @@ export const EXPERIENCE_SECTION_CONTENT: ExperienceSectionContent = {
 
 export const INTERNSHIPS: readonly InternshipItem[] = [
   {
-    id: "internship-doable",
+    id: "internship-doable-works",
     role: "FULL STACK DEVELOPER",
-    organization: "DOABLE",
-    period: "LATEST INTERNSHIP",
+    organization: "DOABLE WORKS",
+    period: "MARCH 2026 - AUG 2026",
     summary:
       "End-to-end full-stack product engineering across user interfaces, backend workflows, and production delivery.",
     isPlaceholder: false,
   },
   {
-    id: "internship-02",
-    role: "[ROLE TITLE — PLACEHOLDER]",
+    id: "internship-safe-health",
+    role: "Frontend Developer",
     organization: "[ORGANIZATION — PLACEHOLDER]",
     period: "[DATE RANGE]",
     summary:

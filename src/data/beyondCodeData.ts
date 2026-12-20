@@ -83,9 +83,9 @@ export const BEYOND_CODE_ASSETS = {
   },
   makerSketch: {
     id: "maker-sketch",
-    src: "/images/beyond-code/maker-sketch-inset.jpg",
+    src: "/images/beyond-code/sketch.jpg",
     alt: "Editorial placeholder photograph of charcoal and ink sketchbook drawings beside a graphite pencil",
-    caption: "FIG. 08 — SKETCHBOOK STUDIES [PLACEHOLDER PHOTO]",
+    caption: "FIG. 08 — SKETCHBOOK STUDIES",
     frameNumber: "04B",
     isPlaceholder: true,
   },
