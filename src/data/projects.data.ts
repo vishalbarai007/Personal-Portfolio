@@ -46,7 +46,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'D* Lite',
       'Leaflet',
     ],
-    image: '/images/projects/forest-fire.jpg',
+    image: '/images/projects/forest-fire.png',
     imageAlt: 'Forest Fire real-time simulation and evacuation routing map for Uttarakhand',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/Forest-Fire',
@@ -68,7 +68,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'Full-stack tour, travel, and trekking discovery platform for adventure enthusiasts.',
     technologies: ['TypeScript', 'React.js', 'Flask', 'Node.js', 'Express.js', 'Firebase', 'Cloudinary'],
-    image: '/images/projects/adventurer.png',
+    image: '/images/projects/Adventurer.png',
     imageAlt: 'Adventurer travel and trekking discovery platform interface',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/Adventurer',
@@ -112,7 +112,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'Interactive 3D oceanographic analytics platform for querying ARGO float datasets.',
     technologies: ['Next.js', 'TypeScript', 'Three.js', 'AWS'],
-    image: '/images/projects/floatchat.jpg',
+    image: '/images/projects/FloatChat.png',
     imageAlt: 'FloatChat 3D oceanographic analytics and ARGO float visualization',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/FloatChat',
@@ -134,7 +134,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'Bootable Live USB data recovery and NIST SP 800-88 media sanitization utility.',
     technologies: ['TypeScript', 'Rust', 'Linux'],
-    image: '/images/projects/dzap-linux.jpg',
+    image: '/images/projects/Dzap.png',
     imageAlt: 'DZap-Linux forensic data recovery and disk sanitization interface',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: null, // Private repository
@@ -150,28 +150,28 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
 
 
   // --- ARCHIVE PROJECTS (DERIVED DYNAMICALLY FROM featured: false) ---
-  {
-    id: 'doable-frontend-claude',
-    title: 'Doable Frontend Claude',
-    category: 'AI Tooling & Automation',
-    description:
-      'A Claude skills-based frontend repository developed for building and templatizing client landing pages using AI agent workflows and reusable design patterns.',
-    shortDescription:
-      'Claude skills repository for AI-assisted frontend landing page generation.',
-    technologies: ['JavaScript', 'Claude Code', 'AI Agents'],
-    image: '/images/projects/doable-frontend-claude.jpg',
-    imageAlt: 'Doable Frontend Claude agent skill workflow diagram',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: null, // Private fork repository
-    liveUrl: null,
-    featured: false,
-    year: '2026',
-    problem:
-      'Repeatedly scaffolding and styling agency landing pages from scratch slows delivery and introduces inconsistent frontend patterns.',
-    solution:
-      'Structured modular `.claude-plugin` skills and templatized workflows to accelerate AI-assisted frontend builds.',
-    isPlaceholder: true,
-  },
+  // {
+  //   id: 'doable-frontend-claude',
+  //   title: 'Doable Frontend Claude',
+  //   category: 'AI Tooling & Automation',
+  //   description:
+  //     'A Claude skills-based frontend repository developed for building and templatizing client landing pages using AI agent workflows and reusable design patterns.',
+  //   shortDescription:
+  //     'Claude skills repository for AI-assisted frontend landing page generation.',
+  //   technologies: ['JavaScript', 'Claude Code', 'AI Agents'],
+  //   image: '/images/projects/doable-frontend-claude.jpg',
+  //   imageAlt: 'Doable Frontend Claude agent skill workflow diagram',
+  //   aspectClassName: 'aspect-[16/10]',
+  //   githubUrl: null, // Private fork repository
+  //   liveUrl: null,
+  //   featured: false,
+  //   year: '2026',
+  //   problem:
+  //     'Repeatedly scaffolding and styling agency landing pages from scratch slows delivery and introduces inconsistent frontend patterns.',
+  //   solution:
+  //     'Structured modular `.claude-plugin` skills and templatized workflows to accelerate AI-assisted frontend builds.',
+  //   isPlaceholder: true,
+  // },
   {
     id: 'certificate-verifier',
     title: 'Certificate Verifier',
@@ -181,7 +181,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'Web application for validating and verifying digital certificates.',
     technologies: ['TypeScript'],
-    image: '/images/projects/certificate-verifier.jpg',
+    image: '/images/projects/Certificate.png',
     imageAlt: 'Certificate Verifier web application interface',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/Certificate-Verifier',
@@ -194,28 +194,28 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Created a streamlined TypeScript verification interface to validate certificate records quickly.',
     isPlaceholder: true,
   },
-  {
-    id: 'image-shredder-reconstruction',
-    title: 'Image Shredder Reconstruction',
-    category: 'Computer Vision & Algorithms',
-    description:
-      'A technical project focused on reconstructing shredded image strips back into their original cohesive visual form.',
-    shortDescription:
-      'Algorithmic reconstruction of shredded image strips into a complete image.',
-    technologies: ['Python', 'Image Processing'],
-    image: '/images/projects/image-shredder-reconstruction.jpg',
-    imageAlt: 'Image Shredder Reconstruction visual workflow',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: 'https://github.com/vishalbarai007/Image-Shredder-Reconstruction',
-    liveUrl: null,
-    featured: false,
-    year: '2026',
-    problem:
-      'Reassembling fragmented or shredded image strips manually is impractical as strip count increases.',
-    solution:
-      'Designed an automated reconstruction approach to align and stitch image fragments based on edge similarity.',
-    isPlaceholder: true,
-  },
+  // {
+  //   id: 'image-shredder-reconstruction',
+  //   title: 'Image Shredder Reconstruction',
+  //   category: 'Computer Vision & Algorithms',
+  //   description:
+  //     'A technical project focused on reconstructing shredded image strips back into their original cohesive visual form.',
+  //   shortDescription:
+  //     'Algorithmic reconstruction of shredded image strips into a complete image.',
+  //   technologies: ['Python', 'Image Processing'],
+  //   image: '/images/projects/image-shredder-reconstruction.jpg',
+  //   imageAlt: 'Image Shredder Reconstruction visual workflow',
+  //   aspectClassName: 'aspect-[16/10]',
+  //   githubUrl: 'https://github.com/vishalbarai007/Image-Shredder-Reconstruction',
+  //   liveUrl: null,
+  //   featured: false,
+  //   year: '2026',
+  //   problem:
+  //     'Reassembling fragmented or shredded image strips manually is impractical as strip count increases.',
+  //   solution:
+  //     'Designed an automated reconstruction approach to align and stitch image fragments based on edge similarity.',
+  //   isPlaceholder: true,
+  // },
   {
     id: 'dynamic-wallpaper',
     title: 'Dynamic Wallpaper',
@@ -225,7 +225,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'GNOME desktop utility that swaps wallpapers by time, weather, or system theme.',
     technologies: ['Python', 'GNOME', 'Unsplash API', 'Linux'],
-    image: '/images/projects/dynamic-wallpaper.jpg',
+    image: '/images/projects/wallpaper.png',
     imageAlt: 'Dynamic Wallpaper GNOME desktop automation utility',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/DYNAMIC-WALLPAPER',
@@ -247,7 +247,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     shortDescription:
       'Hackathon dating platform featuring a match quiz, AI date ideas, and chatbot.',
     technologies: ['TypeScript', 'React.js', 'JavaScript', 'Tailwind CSS'],
-    image: '/images/projects/cupid.jpg',
+    image: '/images/projects/cupid.png',
     imageAlt: 'Cupid 2.0 dating platform and AI chatbot interface',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: 'https://github.com/vishalbarai007/Cupid2.0-Programmer-sDate',
@@ -261,14 +261,14 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
     isPlaceholder: true,
   }, {
     id: 'doable-frontend-claude',
-    title: 'Doable Frontend Claude',
+    title: 'Doable Frontend Claude Skill',
     category: 'AI Tooling & Automation',
     description:
       'A Claude skills-based frontend repository developed for building and templatizing client landing pages using AI agent workflows and reusable design patterns.',
     shortDescription:
       'Claude skills repository for AI-assisted frontend landing page generation.',
     technologies: ['JavaScript', 'Claude Code', 'AI Agents'],
-    image: '/images/projects/doable-frontend-claude.jpg',
+    image: '/images/projects/frontendskill.png',
     imageAlt: 'Doable Frontend Claude agent skill workflow diagram',
     aspectClassName: 'aspect-[16/10]',
     githubUrl: null, // Private fork repository
@@ -279,94 +279,6 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Repeatedly scaffolding and styling agency landing pages from scratch slows delivery and introduces inconsistent frontend patterns.',
     solution:
       'Structured modular `.claude-plugin` skills and templatized workflows to accelerate AI-assisted frontend builds.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'certificate-verifier',
-    title: 'Certificate Verifier',
-    category: 'Web Application',
-    description:
-      'A TypeScript-based web application designed to streamline the verification and validation of digital certificates.',
-    shortDescription:
-      'Web application for validating and verifying digital certificates.',
-    technologies: ['TypeScript'],
-    image: '/images/projects/certificate-verifier.jpg',
-    imageAlt: 'Certificate Verifier web application interface',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: 'https://github.com/vishalbarai007/Certificate-Verifier',
-    liveUrl: null,
-    featured: false,
-    year: '2026',
-    problem:
-      'Manually checking the authenticity of issued digital certificates is slow and prone to verification errors.',
-    solution:
-      'Created a streamlined TypeScript verification interface to validate certificate records quickly.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'image-shredder-reconstruction',
-    title: 'Image Shredder Reconstruction',
-    category: 'Computer Vision & Algorithms',
-    description:
-      'A technical project focused on reconstructing shredded image strips back into their original cohesive visual form.',
-    shortDescription:
-      'Algorithmic reconstruction of shredded image strips into a complete image.',
-    technologies: ['Python', 'Image Processing'],
-    image: '/images/projects/image-shredder-reconstruction.jpg',
-    imageAlt: 'Image Shredder Reconstruction visual workflow',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: 'https://github.com/vishalbarai007/Image-Shredder-Reconstruction',
-    liveUrl: null,
-    featured: false,
-    year: '2026',
-    problem:
-      'Reassembling fragmented or shredded image strips manually is impractical as strip count increases.',
-    solution:
-      'Designed an automated reconstruction approach to align and stitch image fragments based on edge similarity.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'dynamic-wallpaper',
-    title: 'Dynamic Wallpaper',
-    category: 'Desktop Utility',
-    description:
-      'A Python automation utility for GNOME desktops that dynamically changes wallpapers based on time of day, weather conditions, or system light/dark mode using Unsplash or local image collections.',
-    shortDescription:
-      'GNOME desktop utility that swaps wallpapers by time, weather, or system theme.',
-    technologies: ['Python', 'GNOME', 'Unsplash API', 'Linux'],
-    image: '/images/projects/dynamic-wallpaper.jpg',
-    imageAlt: 'Dynamic Wallpaper GNOME desktop automation utility',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: 'https://github.com/vishalbarai007/DYNAMIC-WALLPAPER',
-    liveUrl: null,
-    featured: false,
-    year: '2025',
-    problem:
-      'Desktop backgrounds remain static unless manually changed, ignoring ambient context like time of day or active light/dark themes.',
-    solution:
-      'Built a lightweight Python script integrated directly with GNOME to fetch and switch wallpapers automatically based on context and theme changes.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'cupid-2',
-    title: 'Cupid 2.0',
-    category: 'Hackathon / Web App',
-    description:
-      'A React-based dating platform built during the Programmer’s Date Hackathon, featuring an interactive match quiz, AI gift recommendations, curated date ideas, and an integrated AI chatbot named Cupid.',
-    shortDescription:
-      'Hackathon dating platform featuring a match quiz, AI date ideas, and chatbot.',
-    technologies: ['TypeScript', 'React.js', 'JavaScript', 'Tailwind CSS'],
-    image: '/images/projects/cupid.jpg',
-    imageAlt: 'Cupid 2.0 dating platform and AI chatbot interface',
-    aspectClassName: 'aspect-[16/10]',
-    githubUrl: 'https://github.com/vishalbarai007/Cupid2.0-Programmer-sDate',
-    liveUrl: null,
-    featured: false,
-    year: '2025',
-    problem:
-      'Standard dating apps rarely help users move from matching to actually planning meaningful conversations or dates.',
-    solution:
-      'Built an interactive React and Tailwind CSS platform combining a compatibility quiz with AI-driven gift suggestions, date ideas, and a conversational chatbot.',
     isPlaceholder: true,
   },
 ] as const;
