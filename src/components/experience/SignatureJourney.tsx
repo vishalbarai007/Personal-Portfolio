@@ -13,6 +13,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
   EXPERIENCE_SECTION_CONTENT,
   SIGNATURE_MILESTONES,
+  TOTAL_EXPERIENCE_ENTRIES,
 } from "@/data/experience.data";
 
 /**
@@ -118,7 +119,7 @@ export function SignatureJourney() {
               {EXPERIENCE_SECTION_CONTENT.manifestoLine}
             </p>
             <p className="mt-1 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-text-secondary">
-              <span>CONTINUE TO FULL ARCHIVE (14 ENTRIES)</span>
+              <span>CONTINUE TO FULL ARCHIVE ({TOTAL_EXPERIENCE_ENTRIES} ENTRIES)</span>
               <ArrowDown className="h-3 w-3 text-accent-crimson" aria-hidden="true" />
             </p>
           </div>

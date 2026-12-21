@@ -369,12 +369,12 @@ export const BEYOND_CODE_DATA: BeyondCodeData = {
       name: "MS DHONI",
       monogram: "MD",
       fieldLabel: "COMPOSURE & LEADERSHIP",
-      portraitSrc: null,
-      portraitAlt: "Replaceable portrait placeholder for MS Dhoni",
+      portraitSrc: "/images/beyond-code/perspective-ms-dhoni.jpg",
+      portraitAlt: "Portrait of MS Dhoni in formal attire",
       description:
         "[PLACEHOLDER] Replace with your own concise reflection on what you appreciate about his calm decision-making and leadership style.",
       externalUrl: null,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: "person-divyakirti",
@@ -382,12 +382,12 @@ export const BEYOND_CODE_DATA: BeyondCodeData = {
       name: "VIKAS DIVYAKIRTI",
       monogram: "VD",
       fieldLabel: "CLARITY & PHILOSOPHY",
-      portraitSrc: null,
-      portraitAlt: "Replaceable portrait placeholder for Vikas Divyakirti",
+      portraitSrc: "/images/beyond-code/perspective-vikas-divyakirti.jpg",
+      portraitAlt: "Portrait of Dr. Vikas Divyakirti speaking",
       description:
         "[PLACEHOLDER] Replace with your own concise reflection on what you value in his teaching clarity, nuance, and balanced perspective.",
       externalUrl: null,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: "person-gangwar",
@@ -395,12 +395,12 @@ export const BEYOND_CODE_DATA: BeyondCodeData = {
       name: "SHWETABH GANGWAR",
       monogram: "SG",
       fieldLabel: "SELF-AWARENESS & THINKING",
-      portraitSrc: null,
-      portraitAlt: "Replaceable portrait placeholder for Shwetabh Gangwar",
+      portraitSrc: "/images/beyond-code/perspective-shwetabh-gangwar.jpg",
+      portraitAlt: "Studio portrait of Shwetabh Gangwar",
       description:
         "[PLACEHOLDER] Replace with your own concise reflection on what resonates with you in his candid approach to problem-solving and mindset.",
       externalUrl: null,
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
   ],
 

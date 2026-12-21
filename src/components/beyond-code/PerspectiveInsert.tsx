@@ -61,14 +61,14 @@ export function PerspectiveInsert({
                 {/* Replaceable Portrait Slot (auto-switches to <Image> when portraitSrc is provided) */}
                 <div className="col-span-4 sm:col-span-3">
                   {person.portraitSrc ? (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-bg-primary">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden border border-border-subtle bg-bg-primary">
                       <Image
                         src={person.portraitSrc}
                         alt={person.portraitAlt}
                         fill
                         loading="lazy"
                         sizes="(min-width: 1024px) 16vw, 32vw"
-                        className="object-cover grayscale contrast-[1.08]"
+                        className="object-cover object-top grayscale contrast-[1.08]"
                       />
                     </div>
                   ) : (

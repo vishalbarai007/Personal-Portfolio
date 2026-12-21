@@ -4,10 +4,9 @@ export const SITE_IDENTITY = {
   brandName: "STARK SYSTEMS",
   location: "MUMBAI, INDIA",
   philosophy: "IT'S NOT OVER UNTIL YOU GIVE UP.",
-  // Placeholder metadata until personal copy is finalized in later modules
-  ownerPlaceholder: "[OWNER NAME — PLACEHOLDER]",
+  ownerPlaceholder: "Vishal Barai",
   taglinePlaceholder:
-    "Editorial software engineering portfolio & systems architecture showcase.",
+    "Vishal Barai — Full Stack Developer & Computer Science Engineering student in Mumbai building AI-powered and user-centric web solutions.",
 } as const;
 
 export const BREAKPOINTS = {

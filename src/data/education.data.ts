@@ -43,13 +43,11 @@ export const EDUCATION_RECORDS: {
     id: "undergraduate",
     index: "01",
     levelLabel: "UNDERGRADUATE",
-    qualification: "BACHELOR OF ENGINEERING",
-    discipline: "COMPUTER ENGINEERING",
-    institution: "RAJIV GANDHI INSTITUTE OF TECHNOLOGY",
+    qualification: "BACHELOR OF TECHNOLOGY (B.TECH)",
+    discipline: "COMPUTER SCIENCE & ENGINEERING",
+    institution: "MCT'S RAJIV GANDHI INSTITUTE OF TECHNOLOGY",
     location: "MUMBAI, INDIA",
-    // period: "YYYY — YYYY",
-    // details: "...",
-    // url: "https://...",
+    period: "JULY 2023 — JULY 2027",
     isPrimary: true,
   },
   higherSecondary: {
@@ -57,22 +55,18 @@ export const EDUCATION_RECORDS: {
     index: "02",
     levelLabel: "HIGHER SECONDARY",
     qualification: "HIGHER SECONDARY EDUCATION",
-    // institution: "...",
-    // location: "...",
-    // period: "YYYY — YYYY",
-    // details: "...",
-    // url: "https://...",
+    discipline: "COMPUTER SCIENCE",
+    institution:
+      "LATE SHRI VISHNU WAMAN THAKUR CHARITABLE TRUST — VIVA INSTITUTE OF PHARMACY",
+    period: "JUNE 2021 — JUNE 2023",
   },
   secondary: {
     id: "secondary",
     index: "03",
     levelLabel: "SECONDARY SCHOOL",
-    qualification: "SECONDARY SCHOOL EDUCATION",
-    // institution: "...",
-    // location: "...",
-    // period: "YYYY — YYYY",
-    // details: "...",
-    // url: "https://...",
+    qualification: "SECONDARY SCHOOL CERTIFICATE (SSC)",
+    institution: "U.S. OSTWAL ENGLISH ACADEMY HIGH SCHOOL & JR. COLLEGE",
+    period: "APRIL 2020 — APRIL 2021",
   },
 } as const;
 
@@ -96,19 +90,27 @@ export const ACADEMIC_ARCHIVE: AcademicArchiveData = {
   achievements: [
     {
       id: "ach-01",
-      title: "[ACADEMIC ACHIEVEMENT 01 — PLACEHOLDER]",
-      issuer: "[INSTITUTION / DEPARTMENT — PLACEHOLDER]",
-      year: "[YEAR]",
+      title: "ASSISTANT LEAD, WEB SECRETARY & HEAD OF WEB DEVELOPMENT",
+      issuer: "RGIT CESS — COMPUTER ENGINEERING STUDENTS SOCIETY",
+      year: "OCT 2024 — PRESENT",
       description:
-        "Editable placeholder for a verified academic honor, merit recognition, or university-level distinction.",
+        "Progressed from Head of Web Development (Oct 2024 – Jun 2025) and Web Secretary (Jun 2025 – Aug 2026) to Assistant Lead at RGIT's Computer Engineering Students Society.",
     },
     {
       id: "ach-02",
-      title: "[ACADEMIC ACHIEVEMENT 02 — PLACEHOLDER]",
-      issuer: "[ORGANIZATION / COMMITTEE — PLACEHOLDER]",
-      year: "[YEAR]",
+      title: "FOUNDING VICE PRESIDENT & ADVISORY MEMBER",
+      issuer: "RGIT FE-SAHYOG",
+      year: "JUN 2025 — PRESENT",
       description:
-        "Editable placeholder for a verified technical paper presentation, scholarship, or institutional award.",
+        "Co-led RGIT FE-Sahyog as Founding Vice President (Jun 2025 – Aug 2026) and currently serves as Member of the Advisory for the core team.",
+    },
+    {
+      id: "ach-03",
+      title: "TECHNICAL HEAD",
+      issuer: "RGIT STUDENT COUNCIL",
+      year: "FEB 2025 — JUN 2025",
+      description:
+        "Served as Technical Head for the RGIT Student Council, supporting technical execution and student-led web initiatives.",
     },
   ],
   academicProjects: [

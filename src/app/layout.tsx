@@ -28,23 +28,30 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_IDENTITY.brandName} — Software Engineering Portfolio`,
+    default: `${SITE_IDENTITY.brandName} — Vishal Barai | Full Stack Developer`,
     template: `%s | ${SITE_IDENTITY.brandName}`,
   },
   description: SITE_IDENTITY.taglinePlaceholder,
   applicationName: SITE_IDENTITY.brandName,
+  authors: [{ name: "Vishal Barai", url: "https://www.linkedin.com/in/vishalbarai/" }],
   keywords: [
+    "Vishal Barai",
     "STARK SYSTEMS",
-    "Software Engineer",
-    "System Architecture",
-    "Frontend Engineering",
+    "Full Stack Developer",
+    "Web Developer",
+    "Next.js",
+    "React",
+    "Spring Boot",
+    "Docker",
+    "REST APIs",
+    "Mumbai",
     "Portfolio",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: SITE_IDENTITY.brandName,
-    title: `${SITE_IDENTITY.brandName} — Software Engineering Portfolio`,
+    title: `${SITE_IDENTITY.brandName} — Vishal Barai | Full Stack Developer`,
     description: SITE_IDENTITY.taglinePlaceholder,
   },
   robots: {

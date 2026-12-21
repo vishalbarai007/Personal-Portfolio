@@ -72,7 +72,7 @@ export function ResumePreview({
                     VISHAL BARAI
                   </p>
                   <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#050507]/65">
-                    SOFTWARE ENGINEER // GENERAL RESUME
+                    FULL STACK DEVELOPER // GENERAL RESUME
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-3 font-mono text-[8px] uppercase tracking-[0.12em] text-[#050507]/50">
                     <span>MUMBAI, INDIA</span>
@@ -93,10 +93,10 @@ export function ResumePreview({
                     <div className="mt-2 space-y-2">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-[10.5px] font-semibold uppercase tracking-[0.03em] text-[#050507]">
-                          FULL STACK DEVELOPER — DOABLE
+                          FULL STACK ENGINEER — DOABLE WORKS
                         </span>
                         <span className="font-mono text-[8px] text-[#050507]/50">
-                          [DATES]
+                          2026
                         </span>
                       </div>
                       <div className="space-y-1.5 pt-0.5">
@@ -131,10 +131,10 @@ export function ResumePreview({
                     </p>
                     <div className="mt-1.5 flex items-baseline justify-between gap-2">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.03em] text-[#050507]">
-                        B.E. COMPUTER ENGINEERING — RGIT
+                        B.TECH COMPUTER ENGINEERING — RGIT
                       </span>
                       <span className="font-mono text-[8px] text-[#050507]/50">
-                        MUMBAI
+                        2023 – 2027 · MUMBAI
                       </span>
                     </div>
                   </div>
@@ -145,7 +145,7 @@ export function ResumePreview({
                       04 / TECHNICAL STACK
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {["TYPESCRIPT", "NEXT.JS", "REACT", "NODE.JS", "SYSTEMS"].map(
+                      {["REACT", "NEXT.JS", "SPRING BOOT", "REST APIS", "DOCKER"].map(
                         (item) => (
                           <span
                             key={item}

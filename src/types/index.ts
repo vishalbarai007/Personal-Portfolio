@@ -169,6 +169,21 @@ export interface InternshipItem {
   readonly isPlaceholder?: boolean;
 }
 
+export interface LeadershipRoleTenure {
+  readonly title: string;
+  readonly period: string;
+  readonly note?: string;
+}
+
+export interface LeadershipRoleItem {
+  readonly id: string;
+  readonly organization: string;
+  readonly totalDuration: string;
+  readonly location: string;
+  readonly roles: readonly LeadershipRoleTenure[];
+  readonly isCurrent?: boolean;
+}
+
 export interface FreelanceProjectItem {
   readonly id: string;
   readonly projectName: string;

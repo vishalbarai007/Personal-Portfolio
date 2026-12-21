@@ -6,7 +6,7 @@ import type { HeroContent } from "@/types";
  * `public/images/hero-background.jpg` without touching hero components.
  */
 export const HERO_CONTENT: HeroContent = {
-  srTitle: "Software Engineering Portfolio — Mumbai, India",
+  srTitle: "Vishal Barai — Full Stack Developer Portfolio — Mumbai, India",
   background: {
     src: "/images/hero-background.png",
     alt: "Cinematic monochrome atmospheric portrait background",

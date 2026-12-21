@@ -4,6 +4,7 @@ import type {
   CompetitionResult,
   FreelanceProjectItem,
   InternshipItem,
+  LeadershipRoleItem,
 } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,13 @@ type ExperienceCardProps =
   | {
       kind: "internship";
       item: InternshipItem;
+      indexLabel: string;
+      compact?: boolean;
+      className?: string;
+    }
+  | {
+      kind: "leadership";
+      item: LeadershipRoleItem;
       indexLabel: string;
       compact?: boolean;
       className?: string;
@@ -85,9 +93,19 @@ export function ExperienceCard(props: ExperienceCardProps) {
             {item.role}
           </h5>
 
-          <p className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-text-primary/90">
-            {item.organization}
-          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-text-primary/90">
+            <span>{item.organization}</span>
+            {item.location ? (
+              <>
+                <span aria-hidden="true" className="text-text-secondary/50">
+                  &middot;
+                </span>
+                <span className="text-[11px] text-text-secondary">
+                  {item.location}
+                </span>
+              </>
+            ) : null}
+          </div>
 
           {!compact ? (
             <p className="mt-4 text-sm leading-relaxed text-text-secondary">
@@ -101,6 +119,72 @@ export function ExperienceCard(props: ExperienceCardProps) {
             EDITABLE ENTRY — READY FOR VERIFIED DETAILS
           </p>
         ) : null}
+      </article>
+    );
+  }
+
+  if (props.kind === "leadership") {
+    const { item, indexLabel } = props;
+    return (
+      <article
+        className={cn(
+          "experience-card-surface relative flex flex-col justify-between border border-border-subtle bg-bg-secondary/95",
+          compact ? "p-4" : "p-6",
+          className,
+        )}
+      >
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-crimson">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 bg-accent-crimson"
+              />
+              {indexLabel} {"//"} LEADERSHIP
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">
+              {item.totalDuration}
+            </span>
+          </div>
+
+          <h5
+            className={cn(
+              "mt-3 font-display uppercase tracking-[0.03em] text-text-primary",
+              compact
+                ? "text-base leading-[1.08]"
+                : "text-xl leading-[1.05] sm:text-2xl",
+            )}
+          >
+            {item.organization}
+          </h5>
+
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-secondary">
+            {item.location}
+          </p>
+
+          {!compact ? (
+            <ol className="mt-5 space-y-3 border-t border-border-subtle/70 pt-4">
+              {item.roles.map((role) => (
+                <li
+                  key={`${item.id}-${role.title}`}
+                  className="border-l border-border-strong pl-3"
+                >
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-text-primary">
+                    {role.title}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-text-secondary">
+                    {role.period}
+                  </p>
+                  {role.note ? (
+                    <p className="mt-1 text-xs leading-relaxed text-text-secondary">
+                      {role.note}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
       </article>
     );
   }

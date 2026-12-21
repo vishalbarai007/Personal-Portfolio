@@ -70,5 +70,5 @@ export const FOOTER_CONTENT = {
   /** Falls back to #contact until a verified email address is configured in SOCIAL_LINKS */
   ctaFallbackHref: "#contact",
   backToTopLabel: "BACK TO TOP",
-  copyrightPlaceholder: "[OWNER NAME — PLACEHOLDER]",
+  copyrightPlaceholder: "VISHAL BARAI",
 } as const;

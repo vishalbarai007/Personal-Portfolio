@@ -11,10 +11,17 @@ import {
   EXPERIENCE_SECTION_CONTENT,
   FREELANCE_PROJECTS,
   INTERNSHIPS,
+  LEADERSHIP_ROLES,
+  TOTAL_EXPERIENCE_ENTRIES,
 } from "@/data/experience.data";
 import { cn } from "@/lib/utils";
 
-type ArchiveFilter = "all" | "internships" | "freelance" | "competitions";
+type ArchiveFilter =
+  | "all"
+  | "internships"
+  | "leadership"
+  | "freelance"
+  | "competitions";
 
 const FILTER_OPTIONS: readonly {
   readonly id: ArchiveFilter;
@@ -24,14 +31,17 @@ const FILTER_OPTIONS: readonly {
   {
     id: "all",
     label: "ALL",
-    count: String(
-      INTERNSHIPS.length + FREELANCE_PROJECTS.length + COMPETITIONS.length,
-    ).padStart(2, "0"),
+    count: String(TOTAL_EXPERIENCE_ENTRIES).padStart(2, "0"),
   },
   {
     id: "internships",
-    label: "INTERNSHIPS",
+    label: "WORK & INTERNSHIPS",
     count: String(INTERNSHIPS.length).padStart(2, "0"),
+  },
+  {
+    id: "leadership",
+    label: "LEADERSHIP & CAMPUS",
+    count: String(LEADERSHIP_ROLES.length).padStart(2, "0"),
   },
   {
     id: "freelance",
@@ -51,9 +61,10 @@ const FILTER_OPTIONS: readonly {
  */
 const FREELANCE_OFFSETS = [
   "lg:mt-0",
-  "lg:mt-8",
+  "lg:mt-6",
   "lg:mt-2",
-  "lg:mt-10",
+  "lg:mt-0",
+  "lg:mt-6",
 ] as const;
 
 const COMPETITION_OFFSETS = [
@@ -77,6 +88,8 @@ export function ExperienceArchive() {
 
   const showInternships =
     activeFilter === "all" || activeFilter === "internships";
+  const showLeadership =
+    activeFilter === "all" || activeFilter === "leadership";
   const showFreelance = activeFilter === "all" || activeFilter === "freelance";
   const showCompetitions =
     activeFilter === "all" || activeFilter === "competitions";
@@ -91,7 +104,7 @@ export function ExperienceArchive() {
         <div className="grid grid-cols-1 gap-8 border-b border-border-subtle pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionLabel index={EXPERIENCE_SECTION_CONTENT.chapterIndex}>
-              EXPERIENCE ARCHIVE // 14 ENTRIES
+              EXPERIENCE ARCHIVE {"//"} {TOTAL_EXPERIENCE_ENTRIES} ENTRIES
             </SectionLabel>
             <SectionHeading as="h3" size="lg" className="mt-4">
               {EXPERIENCE_SECTION_CONTENT.archiveHeading}
@@ -147,15 +160,15 @@ export function ExperienceArchive() {
           })}
         </div>
 
-        {/* Category A — Internships (2 entries, asymmetric 7/5 editorial split) */}
+        {/* Category A — Work & Internships */}
         {showInternships ? (
           <div className="mt-14" data-archive-group="internships">
             <div className="mb-6 flex items-baseline justify-between border-b border-border-subtle/70 pb-3">
               <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-text-primary">
-                A. INTERNSHIPS
+                A. WORK &amp; INTERNSHIPS
               </h4>
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-crimson">
-                02 ENTRIES
+                {String(INTERNSHIPS.length).padStart(2, "0")} ENTRIES
               </span>
             </div>
 
@@ -181,21 +194,48 @@ export function ExperienceArchive() {
           </div>
         ) : null}
 
-        {/* Category B — Freelance Projects (4 entries, asymmetric staggered grid) */}
+        {/* Category B — Campus Leadership & Organizations */}
+        {showLeadership ? (
+          <div className="mt-16" data-archive-group="leadership">
+            <div className="mb-6 flex items-baseline justify-between border-b border-border-subtle/70 pb-3">
+              <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-text-primary">
+                B. LEADERSHIP &amp; CAMPUS ORGANIZATIONS
+              </h4>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-crimson">
+                {String(LEADERSHIP_ROLES.length).padStart(2, "0")} ENTRIES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
+              {LEADERSHIP_ROLES.map((item, idx) => (
+                <div key={item.id} className={idx === 1 ? "md:mt-4" : ""}>
+                  <ExperienceCard
+                    kind="leadership"
+                    item={item}
+                    indexLabel={`L${String(idx + 1).padStart(2, "0")}`}
+                    className="h-full"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {/* Category C — Freelance Projects (4 entries, asymmetric staggered grid) */}
         {showFreelance ? (
           <div className="mt-16" data-archive-group="freelance">
             <div className="mb-6 flex items-baseline justify-between border-b border-border-subtle/70 pb-3">
               <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-text-primary">
-                B. FREELANCE PROJECTS
+                C. FREELANCE PROJECTS
               </h4>
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-secondary">
-                04 ENTRIES
+                {String(FREELANCE_PROJECTS.length).padStart(2, "0")} ENTRIES
               </span>
             </div>
 
-            <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {FREELANCE_PROJECTS.map((item, idx) => (
-                <div key={item.id} className={FREELANCE_OFFSETS[idx]}>
+                <div key={item.id} className={FREELANCE_OFFSETS[idx] ?? ""}>
                   <ExperienceCard
                     kind="freelance"
                     item={item}
@@ -207,15 +247,15 @@ export function ExperienceArchive() {
           </div>
         ) : null}
 
-        {/* Category C — Hackathons & Competitions (8 entries, asymmetric cadence) */}
+        {/* Category D — Hackathons & Competitions (8 entries, asymmetric cadence) */}
         {showCompetitions ? (
           <div className="mt-16" data-archive-group="competitions">
             <div className="mb-6 flex items-baseline justify-between border-b border-border-subtle/70 pb-3">
               <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-text-primary">
-                C. HACKATHONS &amp; COMPETITIONS
+                D. HACKATHONS &amp; COMPETITIONS
               </h4>
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-secondary">
-                08 ENTRIES
+                {String(COMPETITIONS.length).padStart(2, "0")} ENTRIES
               </span>
             </div>
 
