@@ -13,7 +13,7 @@ export const ABOUT_CONTENT: AboutContent = {
   paragraphs: [
     "I'm Vishal Barai — a Full Stack Developer and Computer Science Engineering student at MCT's Rajiv Gandhi Institute of Technology in Mumbai, focused on turning practical ideas into AI-powered, user-centric web solutions.",
     "With strong expertise across React, Next.js, JavaScript, and Tailwind CSS on the frontend — alongside REST APIs, Spring Boot, Docker, and database management on the backend — I enjoy working where solid engineering structure meets a sharp eye for UI/UX.",
-    "As a hackathon winner and active student technical leader across RGIT CESS, RGIT FE-Sahyog, and the RGIT Student Council, I learn best by shipping real products — from Cupid 2.0 and Die-ATE Planner to production web platforms. Always open to collaboration and new opportunities in web and AI-driven development.",
+    // "As a hackathon winner and active student technical leader across RGIT CESS, RGIT FE-Sahyog, and the RGIT Student Council, I learn best by shipping real products — from Cupid 2.0 and Die-ATE Planner to production web platforms. Always open to collaboration and new opportunities in web and AI-driven development.",
   ],
   visual: {
     portraitSrc: "/images/about-portrait.png",

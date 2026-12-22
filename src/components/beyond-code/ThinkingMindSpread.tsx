@@ -44,38 +44,20 @@ export function ThinkingMindSpread({ data }: ThinkingMindSpreadProps) {
               clipReveal
               parallaxSpeed={-18}
             />
-
-            {/* Minimal monochrome chessboard motif (pure editorial detail, zero clutter) */}
-            <div
-              aria-hidden="true"
-              className="mt-8 hidden grid-cols-8 border border-border-subtle/70 lg:grid"
-            >
-              {Array.from({ length: 16 }).map((_, idx) => {
-                const row = Math.floor(idx / 8);
-                const col = idx % 8;
-                const isLight = (row + col) % 2 === 0;
-                return (
-                  <span
-                    key={idx}
-                    className={
-                      isLight
-                        ? "h-3.5 bg-text-primary/10"
-                        : "h-3.5 bg-bg-primary"
-                    }
-                  />
-                );
-              })}
-            </div>
           </div>
 
           {/* Right Column — Oversized Typography + Entries + Rubik's Cube Feature */}
           <div className="lg:col-span-7 lg:pl-4">
             <h3
               data-bc-reveal-item
-              className="font-display text-[clamp(2.6rem,5.6vw,5.25rem)] uppercase leading-[0.92] tracking-[0.02em] text-text-primary"
+              className="bc-headline-wipe w-fit font-display text-[clamp(2.6rem,5.6vw,5.25rem)] uppercase leading-[0.92] tracking-[0.02em]"
             >
-              A CURIOUS MIND{" "}
-              <span className="text-accent-crimson">NEVER STAYS STILL.</span>
+              <span className="bc-headline-wipe-primary">A</span>{" "}
+              <span className="bc-headline-wipe-primary">CURIOUS</span>{" "}
+              <span className="bc-headline-wipe-primary">MIND</span>{" "}
+              <span className="bc-headline-wipe-accent">NEVER</span>{" "}
+              <span className="bc-headline-wipe-accent">STAYS</span>{" "}
+              <span className="bc-headline-wipe-accent">STILL.</span>
             </h3>
 
             <p
@@ -107,9 +89,11 @@ export function ThinkingMindSpread({ data }: ThinkingMindSpreadProps) {
                 <p className="mt-2 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-none tracking-[0.04em] text-text-primary">
                   {data.rubiksFeature.dimensions}
                 </p>
-                <p className="mt-2 font-mono text-sm uppercase tracking-[0.18em] text-text-primary/90">
-                  {data.rubiksFeature.metric}
-                </p>
+                {data.rubiksFeature.metric ? (
+                  <p className="mt-2 font-mono text-sm uppercase tracking-[0.18em] text-text-primary/90">
+                    {data.rubiksFeature.metric}
+                  </p>
+                ) : null}
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-text-secondary/75">
                   {data.rubiksFeature.caption}
                 </p>

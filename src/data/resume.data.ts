@@ -30,11 +30,14 @@ export const RESUME_CONTENT: ResumeSectionContent = {
   unavailableNote:
     "PDF NOT UPLOADED YET — DROP YOUR FILE AT public/resume/vishal-barai-resume.pdf TO ENABLE LIVE DOWNLOAD & VIEW.",
   asset: {
-    filePath: "/resume/vishal-barai-resume.pdf",
+    filePath:
+      "https://drive.google.com/file/d/11x4PDrwB9bVY3pJAya4BJeI5eyxL1eA1/view?usp=sharing",
+    downloadUrl:
+      "https://drive.google.com/uc?export=download&id=11x4PDrwB9bVY3pJAya4BJeI5eyxL1eA1",
     downloadFilename: "Vishal-Barai-Resume.pdf",
     previewImagePath: "/resume/resume-preview.png",
     formatLabel: "PDF",
     documentTypeLabel: "GENERAL RESUME",
-    pagesLabel: "01 [PLACEHOLDER]",
+    pagesLabel: "01 PAGE",
   },
 } as const;

@@ -40,10 +40,14 @@ export function CultureSpread({ data, music }: CultureSpreadProps) {
           <div className="lg:col-span-7">
             <h3
               data-bc-reveal-item
-              className="font-display text-[clamp(2.6rem,5.8vw,5.4rem)] uppercase leading-[0.92] tracking-[0.02em] text-text-primary"
+              className="bc-headline-wipe w-fit font-display text-[clamp(2.6rem,5.8vw,5.4rem)] uppercase leading-[0.92] tracking-[0.02em]"
             >
-              GOOD PEOPLE. GOOD STORIES.{" "}
-              <span className="text-accent-crimson">GOOD MUSIC.</span>
+              <span className="bc-headline-wipe-primary">GOOD</span>{" "}
+              <span className="bc-headline-wipe-primary">PEOPLE.</span>{" "}
+              <span className="bc-headline-wipe-primary">GOOD</span>{" "}
+              <span className="bc-headline-wipe-primary">STORIES.</span>{" "}
+              <span className="bc-headline-wipe-accent">GOOD</span>{" "}
+              <span className="bc-headline-wipe-accent">MUSIC.</span>
             </h3>
           </div>
 

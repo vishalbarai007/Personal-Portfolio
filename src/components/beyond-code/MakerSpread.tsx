@@ -37,10 +37,15 @@ export function MakerSpread({ data }: MakerSpreadProps) {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-12 lg:items-end">
           <h3
             data-bc-reveal-item
-            className="font-display text-[clamp(2.65rem,6vw,5.65rem)] uppercase leading-[0.91] tracking-[0.02em] text-text-primary lg:col-span-8"
+            className="bc-headline-wipe w-fit font-display text-[clamp(2.65rem,6vw,5.65rem)] uppercase leading-[0.91] tracking-[0.02em] lg:col-span-8"
           >
-            SOME IDEAS NEED MORE THAN{" "}
-            <span className="text-accent-crimson">A KEYBOARD.</span>
+            <span className="bc-headline-wipe-primary">SOME</span>{" "}
+            <span className="bc-headline-wipe-primary">IDEAS</span>{" "}
+            <span className="bc-headline-wipe-primary">NEED</span>{" "}
+            <span className="bc-headline-wipe-primary">MORE</span>{" "}
+            <span className="bc-headline-wipe-primary">THAN</span>{" "}
+            <span className="bc-headline-wipe-accent">A</span>{" "}
+            <span className="bc-headline-wipe-accent">KEYBOARD.</span>
           </h3>
           <p
             data-bc-reveal-item

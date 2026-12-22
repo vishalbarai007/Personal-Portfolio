@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -20,6 +21,8 @@ export function PerspectiveInsert({
   subcopy,
   people,
 }: PerspectiveInsertProps) {
+  const headingWords = heading.split(" ");
+
   return (
     <aside
       aria-labelledby="beyond-code-perspective-heading"
@@ -40,9 +43,25 @@ export function PerspectiveInsert({
 
             <h3
               id="beyond-code-perspective-heading"
-              className="mt-4 font-display text-[clamp(2rem,3.6vw,3.15rem)] uppercase leading-[0.95] tracking-[0.02em] text-text-primary"
+              className="bc-headline-wipe mt-4 w-fit font-display text-[clamp(2rem,3.6vw,3.15rem)] uppercase leading-[0.95] tracking-[0.02em]"
             >
-              {heading}
+              {headingWords.map((word, idx) => {
+                const isAccent = /^perspective\b/i.test(word);
+                return (
+                  <Fragment key={`${word}-${idx}`}>
+                    <span
+                      className={
+                        isAccent
+                          ? "bc-headline-wipe-accent"
+                          : "bc-headline-wipe-primary"
+                      }
+                    >
+                      {word}
+                    </span>
+                    {idx < headingWords.length - 1 ? " " : null}
+                  </Fragment>
+                );
+              })}
             </h3>
 
             <p className="mt-4 text-sm leading-relaxed text-text-secondary">
@@ -84,7 +103,7 @@ export function PerspectiveInsert({
                         {person.monogram}
                       </span>
                       <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-text-secondary/70">
-                        PORTRAIT SLOT
+                        PORTRAIT
                       </span>
                     </div>
                   )}

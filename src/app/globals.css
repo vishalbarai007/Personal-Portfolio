@@ -475,6 +475,94 @@
   }
 }
 
+/* Synchronized bottom-to-top hover fill for Beyond Code Spread 01 headline */
+.bc-headline-wipe-primary,
+.bc-headline-wipe-accent {
+  display: inline-block;
+  color: transparent;
+  background-size: 100% 220%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.bc-headline-wipe-primary {
+  background-image: linear-gradient(
+    to top,
+    var(--color-accent-crimson) 0%,
+    var(--color-accent-crimson) 49.5%,
+    var(--color-text-primary) 50.5%,
+    var(--color-text-primary) 100%
+  );
+}
+
+.bc-headline-wipe-accent {
+  background-image: linear-gradient(
+    to top,
+    var(--color-text-primary) 0%,
+    var(--color-text-primary) 49.5%,
+    var(--color-accent-crimson) 50.5%,
+    var(--color-accent-crimson) 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bc-headline-wipe-primary,
+  .bc-headline-wipe-accent {
+    transition: background-position 440ms var(--ease-editorial);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bc-headline-wipe:hover .bc-headline-wipe-primary,
+  .bc-headline-wipe:hover .bc-headline-wipe-accent {
+    background-position: 0% 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .bc-headline-wipe-primary {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+  }
+
+  .bc-headline-wipe-accent {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: Highlight;
+  }
+}
+
+/* Beyond Code — Music Corner analog vinyl disc rotation */
+@keyframes vinyl-record-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-disc-rotor {
+    animation: vinyl-record-spin 11s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .vinyl-disc-rotor[data-spinning="true"] {
+    animation-play-state: running;
+  }
+}
+
 /* ==========================================================================
    Chapter 02 — Capabilities Index Interactions & Editorial Marquee
    ========================================================================== */

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import type { BeyondCodeClosingData } from "@/types";
@@ -45,6 +46,8 @@ const COLLAGE_SLOTS = [
  */
 export function BeyondCodeClosing({ closing }: BeyondCodeClosingProps) {
   const displayPhotos = closing.collagePhotos.slice(0, COLLAGE_SLOTS.length);
+  const line1Words = closing.headlineLine1.split(" ");
+  const line2Words = closing.headlineLine2.split(" ");
 
   return (
     <footer
@@ -88,22 +91,34 @@ export function BeyondCodeClosing({ closing }: BeyondCodeClosingProps) {
             {closing.kicker}
           </p>
 
-          <h3 className="mx-auto mt-5 max-w-5xl font-display text-[clamp(2.75rem,7.8vw,7.25rem)] uppercase leading-[0.9] tracking-[0.02em]">
-            <span className="block overflow-hidden pb-[0.04em] text-text-primary">
+          <h3 className="bc-headline-wipe mx-auto mt-5 w-fit max-w-5xl font-display text-[clamp(2.75rem,7.8vw,7.25rem)] uppercase leading-[0.9] tracking-[0.02em]">
+            <span className="block overflow-hidden pb-[0.04em]">
               <span data-bc-closing-line className="block">
-                {closing.headlineLine1}
+                {line1Words.map((word, idx) => (
+                  <Fragment key={`${word}-${idx}`}>
+                    <span className="bc-headline-wipe-primary">{word}</span>
+                    {idx < line1Words.length - 1 ? " " : null}
+                  </Fragment>
+                ))}
               </span>
             </span>
-            <span className="mt-1 block overflow-hidden pb-[0.04em] text-accent-crimson sm:mt-1.5">
+            <span className="mt-1 block overflow-hidden pb-[0.04em] sm:mt-1.5">
               <span data-bc-closing-line className="block">
-                {closing.headlineLine2}
+                {line2Words.map((word, idx) => (
+                  <Fragment key={`${word}-${idx}`}>
+                    <span className="bc-headline-wipe-accent">{word}</span>
+                    {idx < line2Words.length - 1 ? " " : null}
+                  </Fragment>
+                ))}
               </span>
             </span>
           </h3>
 
-          <p className="mx-auto mt-8 max-w-2xl border-t border-border-subtle pt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-text-secondary/75">
-            {closing.colophon}
-          </p>
+          {closing.colophon ? (
+            <p className="mx-auto mt-8 max-w-2xl border-t border-border-subtle pt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-text-secondary/75">
+              {closing.colophon}
+            </p>
+          ) : null}
         </div>
       </Container>
     </footer>

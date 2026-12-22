@@ -272,7 +272,8 @@ export function ExperienceCard(props: ExperienceCardProps) {
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-secondary">
-            {indexLabel} {"//"} {item.year}
+            {indexLabel}
+            {item.year ? ` // ${item.year}` : ""}
           </span>
           <span
             className={cn(
@@ -286,7 +287,7 @@ export function ExperienceCard(props: ExperienceCardProps) {
                 className="inline-block h-1.5 w-1.5 rounded-full bg-accent-crimson"
               />
             ) : null}
-            {item.result}
+            {item.resultLabel ?? item.result}
           </span>
         </div>
 
@@ -299,9 +300,17 @@ export function ExperienceCard(props: ExperienceCardProps) {
           {item.name}
         </h5>
 
-        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-text-secondary">
-          {item.organizer}
-        </p>
+        {item.organizer ? (
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-text-secondary">
+            {item.organizer}
+          </p>
+        ) : null}
+
+        {!compact && item.description ? (
+          <p className="mt-3 text-xs leading-relaxed text-text-secondary/90">
+            {item.description}
+          </p>
+        ) : null}
       </div>
 
       {!compact && (item.certificateUrl || item.eventUrl) ? (

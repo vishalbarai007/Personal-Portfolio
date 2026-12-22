@@ -197,9 +197,11 @@ export interface FreelanceProjectItem {
 export interface CompetitionItem {
   readonly id: string;
   readonly name: string;
-  readonly organizer: string;
-  readonly year: string;
+  readonly organizer?: string;
+  readonly year?: string;
   readonly result: CompetitionResult;
+  readonly resultLabel?: string;
+  readonly description?: string;
   readonly certificateUrl: string | null;
   readonly eventUrl: string | null;
   readonly isPlaceholder?: boolean;
@@ -400,21 +402,21 @@ export interface PerspectivePersonItem {
   readonly isPlaceholder: boolean;
 }
 
+export interface MusicTrackItem {
+  readonly id: string;
+  readonly index: string;
+  readonly title: string;
+  readonly mood: string;
+  readonly audioSrc: string;
+}
+
 export interface MusicCornerData {
   readonly heading: string;
   readonly supportingLine: string;
   readonly genreNote: string;
-  /**
-   * Paste a real Spotify playlist URL (e.g. "https://open.spotify.com/playlist/...")
-   * to render the official non-autoplay Spotify embed automatically.
-   */
-  readonly spotifyPlaylistUrl: string | null;
-  readonly placeholderPlaylistTitle: string;
-  readonly placeholderTracks: readonly {
-    readonly index: string;
-    readonly title: string;
-    readonly mood: string;
-  }[];
+  readonly playlistTitle: string;
+  readonly defaultTrackId: string;
+  readonly tracks: readonly MusicTrackItem[];
   readonly artwork: EditorialPhotoAsset;
 }
 
@@ -441,9 +443,11 @@ export interface BeyondCodeData {
 }
 
 export interface ResumeAssetConfig {
-  /** Public path (e.g. "/resume/vishal-barai-resume.pdf") or verified HTTPS URL */
+  /** Public path (e.g. "/resume/vishal-barai-resume.pdf") or verified HTTPS view URL */
   readonly filePath: string;
-  /** Filename suggested when the visitor downloads the PDF */
+  /** Optional direct download URL (e.g. Google Drive export=download); defaults to filePath */
+  readonly downloadUrl?: string;
+  /** Filename suggested when the visitor downloads a same-origin PDF */
   readonly downloadFilename: string;
   /** Optional static preview image path (e.g. "/resume/resume-preview.png") */
   readonly previewImagePath?: string;

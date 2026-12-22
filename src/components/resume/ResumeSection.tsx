@@ -29,6 +29,9 @@ export function ResumeSection() {
   const { asset } = RESUME_CONTENT;
   const hasPdfFile = resolvePublicAssetExists(asset.filePath);
   const hasPreviewImage = resolvePublicAssetExists(asset.previewImagePath);
+  const downloadHref = asset.downloadUrl ?? asset.filePath;
+  const isExternalDownload =
+    downloadHref.startsWith("http://") || downloadHref.startsWith("https://");
 
   return (
     <ResumeStage>
@@ -87,8 +90,10 @@ export function ResumeSection() {
               {hasPdfFile ? (
                 <>
                   <a
-                    href={asset.filePath}
-                    download={asset.downloadFilename}
+                    href={downloadHref}
+                    download={isExternalDownload ? undefined : asset.downloadFilename}
+                    target={isExternalDownload ? "_blank" : undefined}
+                    rel={isExternalDownload ? "noopener noreferrer" : undefined}
                     className="group inline-flex min-h-[48px] items-center justify-center gap-3 border border-accent-crimson bg-accent-crimson px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-text-primary transition-colors hover:border-accent-crimson-hover hover:bg-accent-crimson-hover"
                   >
                     <Download

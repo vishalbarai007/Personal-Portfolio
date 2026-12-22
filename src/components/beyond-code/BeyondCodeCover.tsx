@@ -98,9 +98,9 @@ export function BeyondCodeCover({ cover }: BeyondCodeCoverProps) {
               <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-text-primary/95">
                 {cover.supportingCopy}
               </p>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-text-secondary">
+              {/* <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-text-secondary">
                 FIVE EDITORIAL SPREADS // PERSPECTIVES // SOUNDTRACK
-              </p>
+              </p> */}
             </div>
 
             {/* Compact Issue Index Strip */}

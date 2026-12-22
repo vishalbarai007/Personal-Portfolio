@@ -11,6 +11,7 @@ interface EditorialImageProps {
   clipReveal?: boolean;
   parallaxSpeed?: number;
   className?: string;
+  frameClassName?: string;
   imgClassName?: string;
 }
 
@@ -27,6 +28,7 @@ export function EditorialImage({
   clipReveal = false,
   parallaxSpeed,
   className,
+  frameClassName,
   imgClassName,
 }: EditorialImageProps) {
   return (
@@ -39,6 +41,7 @@ export function EditorialImage({
         className={cn(
           "relative w-full overflow-hidden bg-bg-secondary",
           aspectClassName,
+          frameClassName,
         )}
       >
         <Image

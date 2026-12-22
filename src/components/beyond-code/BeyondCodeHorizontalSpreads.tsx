@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { EditorialImage } from "@/components/beyond-code/EditorialImage";
 import { Container } from "@/components/ui/Container";
 import type { DisciplineSpreadData, OutdoorsSpreadData } from "@/types";
@@ -21,6 +22,8 @@ export function BeyondCodeHorizontalSpreads({
   outdoors,
   discipline,
 }: BeyondCodeHorizontalSpreadsProps) {
+  const outdoorsHeadlineWords = outdoors.headline.split(" ");
+
   return (
     <div
       data-bc-horizontal-pin
@@ -94,8 +97,24 @@ export function BeyondCodeHorizontalSpreads({
 
               {/* Right Column — Headline slightly overhanging mountain edge + unobstructed entries */}
               <div className="relative z-10 lg:col-span-5">
-                <h3 className="font-display text-[clamp(2.5rem,4.9vw,4.6rem)] uppercase leading-[0.92] tracking-[0.02em] text-text-primary lg:-ml-14">
-                  {outdoors.headline}
+                <h3 className="bc-headline-wipe w-fit font-display text-[clamp(2.5rem,4.9vw,4.6rem)] uppercase leading-[0.92] tracking-[0.02em] lg:-ml-14">
+                  {outdoorsHeadlineWords.map((word, idx) => {
+                    const isLastWord = idx === outdoorsHeadlineWords.length - 1;
+                    return (
+                      <Fragment key={`${word}-${idx}`}>
+                        <span
+                          className={
+                            isLastWord
+                              ? "bc-headline-wipe-accent"
+                              : "bc-headline-wipe-primary"
+                          }
+                        >
+                          {word}
+                        </span>
+                        {!isLastWord ? " " : null}
+                      </Fragment>
+                    );
+                  })}
                 </h3>
 
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary sm:text-[15px]">
@@ -137,10 +156,10 @@ export function BeyondCodeHorizontalSpreads({
                   {"//"} {discipline.folioLabel}
                 </p>
 
-                <h3 className="mt-4 font-display text-[clamp(2.75rem,5.8vw,5.4rem)] uppercase leading-[0.9] tracking-[0.02em] text-text-primary">
-                  TRAIN.{" "}
-                  <span className="text-accent-crimson">PLAY.</span>{" "}
-                  REPEAT.
+                <h3 className="bc-headline-wipe mt-4 w-fit font-display text-[clamp(2.75rem,5.8vw,5.4rem)] uppercase leading-[0.9] tracking-[0.02em]">
+                  <span className="bc-headline-wipe-primary">TRAIN.</span>{" "}
+                  <span className="bc-headline-wipe-accent">PLAY.</span>{" "}
+                  <span className="bc-headline-wipe-primary">REPEAT.</span>
                 </h3>
 
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary sm:text-[15px]">
@@ -167,15 +186,16 @@ export function BeyondCodeHorizontalSpreads({
                 </ol>
               </div>
 
-              {/* Right Column — Side-by-side Layered Boxing Portrait + Overlapping Badminton Inset */}
+              {/* Right Column — Side-by-side Layered Running Portrait + Overlapping Badminton Inset */}
               <div className="relative order-1 lg:order-2 lg:col-span-6">
                 <div className="relative pb-6 lg:pb-10">
                   <div className="w-[74%] sm:w-[68%]">
                     <EditorialImage
                       asset={discipline.primaryPhoto}
                       aspectClassName="aspect-[4/5]"
+                      frameClassName="bg-black border border-border-subtle/60"
                       sizes="(min-width: 1024px) 32vw, 70vw"
-                      imgClassName="contrast-[1.12]"
+                      imgClassName="object-contain scale-[1.3] group-hover:scale-[1.34] contrast-[1.06]"
                     />
                   </div>
 

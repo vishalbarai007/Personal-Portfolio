@@ -64,9 +64,9 @@ export const EDUCATION_RECORDS: {
     id: "secondary",
     index: "03",
     levelLabel: "SECONDARY SCHOOL",
-    qualification: "SECONDARY SCHOOL CERTIFICATE (SSC)",
+    qualification: "SECONDARY SCHOOL EDUCATION ",
     institution: "U.S. OSTWAL ENGLISH ACADEMY HIGH SCHOOL & JR. COLLEGE",
-    period: "APRIL 2020 — APRIL 2021",
+    period: "APRIL 2012 — APRIL 2021",
   },
 } as const;
 

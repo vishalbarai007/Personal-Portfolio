@@ -32,9 +32,9 @@ export function ResumePreview({
           <span>
             {hasPdfFile ? asset.downloadFilename : "PAGE 01 // A4 PREVIEW"}
           </span>
-          <span className={hasPdfFile ? "text-text-primary" : "text-accent-crimson"}>
+          {/* <span className={hasPdfFile ? "text-text-primary" : "text-accent-crimson"}>
             {hasPdfFile ? "VERIFIED PDF" : "SAMPLE PREVIEW"}
-          </span>
+          </span> */}
         </div>
 
         {/* A4 Sheet Surface (1 : 1.414 proportion) */}
