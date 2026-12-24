@@ -245,11 +245,7 @@ export function ExperienceCard(props: ExperienceCardProps) {
                 VIEW PROJECT
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-            ) : (
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-secondary/60">
-                LINK PENDING
-              </span>
-            )}
+            ) : null}
           </div>
         ) : null}
       </article>

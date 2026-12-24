@@ -57,7 +57,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Wildfire response teams and residents in mountainous regions like Uttarakhand need both forward-looking fire spread simulations and dynamic, road-aware evacuation paths as burning zones shift in real time.',
     solution:
       'Built a micro-model architecture pairing CNN/U-Net `.npy` prediction grids with a Cellular Automata spread simulator behind a FastAPI server exposing a D* Lite pathfinding endpoint (`/get-safe-path`), rendered on a light-mode Next.js and Leaflet map highlighting state boundaries, roads, vegetation, and active fire regions.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'adventurer',
@@ -79,7 +79,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Trekking and travel information is often scattered across fragmented blogs and booking sites, making route discovery and planning tedious.',
     solution:
       'Built a centralized full-stack web platform combining a responsive React/TypeScript frontend with Flask and Express APIs, Firebase storage, and Cloudinary media optimization.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'momentum-science-academy',
@@ -101,7 +101,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'The academy needed a unified online presence to market programs while giving students structured, reliable access to academic resources.',
     solution:
       'Engineered a Next.js and Spring Boot application backed by MySQL, containerized with Docker, and automated via GitHub Actions on a Hostinger VPS.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'floatchat',
@@ -123,7 +123,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Exploring and querying raw NetCDF oceanographic data from ARGO floats is complex and inaccessible without specialized scientific tooling.',
     solution:
       'Developed a Next.js and Three.js web platform backed by an 11-service AWS cloud architecture to visualize and query float telemetry interactively.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'dzap-linux',
@@ -145,7 +145,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Safe disk decommissioning and forensic data recovery typically require separate, complex command-line utilities with high risk of operator error.',
     solution:
       'Paired a Rust-based recovery and standards-compliant wiping engine with a dedicated TypeScript/Linux Live USB workflow for streamlined execution.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
 
@@ -192,7 +192,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Manually checking the authenticity of issued digital certificates is slow and prone to verification errors.',
     solution:
       'Created a streamlined TypeScript verification interface to validate certificate records quickly.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   // {
   //   id: 'image-shredder-reconstruction',
@@ -236,7 +236,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Desktop backgrounds remain static unless manually changed, ignoring ambient context like time of day or active light/dark themes.',
     solution:
       'Built a lightweight Python script integrated directly with GNOME to fetch and switch wallpapers automatically based on context and theme changes.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'cupid-2',
@@ -258,7 +258,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Standard dating apps rarely help users move from matching to actually planning meaningful conversations or dates.',
     solution:
       'Built an interactive React and Tailwind CSS platform combining a compatibility quiz with AI-driven gift suggestions, date ideas, and a conversational chatbot.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   }, {
     id: 'doable-frontend-claude',
     title: 'Doable Frontend Claude Skill',
@@ -279,7 +279,7 @@ export const PROJECTS_DATA: readonly ProjectItem[] = [
       'Repeatedly scaffolding and styling agency landing pages from scratch slows delivery and introduces inconsistent frontend patterns.',
     solution:
       'Structured modular `.claude-plugin` skills and templatized workflows to accelerate AI-assisted frontend builds.',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ] as const;
 

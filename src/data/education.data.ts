@@ -113,44 +113,8 @@ export const ACADEMIC_ARCHIVE: AcademicArchiveData = {
         "Served as Technical Head for the RGIT Student Council, supporting technical execution and student-led web initiatives.",
     },
   ],
-  academicProjects: [
-    {
-      id: "acad-proj-01",
-      title: "[ACADEMIC PROJECT 01 — PLACEHOLDER]",
-      description:
-        "Editable placeholder for a major semester or capstone engineering project built as part of Computer Engineering coursework.",
-      technologies: ["TypeScript", "Next.js", "PostgreSQL", "Docker"],
-      context: "[SEMESTER / CAPSTONE — PLACEHOLDER]",
-    },
-    {
-      id: "acad-proj-02",
-      title: "[ACADEMIC PROJECT 02 — PLACEHOLDER]",
-      description:
-        "Editable placeholder for a systems, algorithms, or database mini-project developed during undergraduate studies.",
-      technologies: ["Python", "SQL", "Linux", "REST APIs"],
-      context: "[ACADEMIC YEAR — PLACEHOLDER]",
-    },
-  ],
-  certifications: [
-    {
-      id: "cert-01",
-      title: "[CERTIFICATION / COURSE 01 — PLACEHOLDER]",
-      issuer: "[ISSUING ORGANIZATION — PLACEHOLDER]",
-      completionDate: "[MONTH YYYY]",
-    },
-    {
-      id: "cert-02",
-      title: "[CERTIFICATION / COURSE 02 — PLACEHOLDER]",
-      issuer: "[ISSUING PLATFORM — PLACEHOLDER]",
-      completionDate: "[MONTH YYYY]",
-    },
-    {
-      id: "cert-03",
-      title: "[WORKSHOP / SPECIALIZATION 03 — PLACEHOLDER]",
-      issuer: "[ORGANIZER — PLACEHOLDER]",
-      completionDate: "[MONTH YYYY]",
-    },
-  ],
+  academicProjects: [],
+  certifications: [],
   coursework: [
     {
       id: "cw-core-cs",
