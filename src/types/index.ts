@@ -1,5 +1,5 @@
 /**
- * Shared domain and layout types for STARK SYSTEMS.
+ * Shared domain and layout types for Vishal Barai's portfolio.
  * Data structures remain decoupled from UI components so each chapter
  * can evolve independently across upcoming modules.
  */

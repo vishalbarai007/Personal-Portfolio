@@ -35,7 +35,7 @@ export function SocialLinks({
             <a
               href={item.href}
               target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
+              rel={item.external ? "noopener noreferrer me" : undefined}
               className="group editorial-transition inline-flex min-h-[36px] items-center gap-1.5 text-text-secondary hover:text-text-primary"
             >
               <span className="relative">

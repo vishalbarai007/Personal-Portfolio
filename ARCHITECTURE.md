@@ -1,4 +1,4 @@
-# STARK SYSTEMS — Architecture Guide
+# Vishal Barai Portfolio — Architecture Guide
 
 ## Design Identity
 - **Palette:** Strict Black (`#050507`, `#101014`), Crimson Red (`#B91F32`), White (`#F4F2F0`), Muted Neutral (`#A1A1AA`), Hairline Border (`#29292D`).

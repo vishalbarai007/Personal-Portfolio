@@ -117,7 +117,7 @@ export function ContactSection() {
                     key={social.id}
                     href={social.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     className="group editorial-transition inline-flex min-h-[36px] items-center gap-1.5 border-b border-transparent pb-0.5 font-mono text-xs uppercase tracking-[0.2em] text-text-primary hover:border-accent-crimson hover:text-accent-crimson"
                   >
                     <span>{social.label}</span>

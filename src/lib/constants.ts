@@ -1,12 +1,13 @@
 import type { ChapterMeta, DesignTokenSwatch } from "@/types";
 
 export const SITE_IDENTITY = {
-  brandName: "STARK SYSTEMS",
+  title: "Vishal - Barai",
+  brandName: "Vishal Barai",
   location: "MUMBAI, INDIA",
   philosophy: "IT'S NOT OVER UNTIL YOU GIVE UP.",
-  ownerPlaceholder: "Vishal Barai",
-  taglinePlaceholder:
-    "Vishal Barai — Full Stack Developer & Computer Science Engineering student in Mumbai building AI-powered and user-centric web solutions.",
+  ownerName: "Vishal Barai",
+  tagline:
+    "Vishal Barai is a Full Stack Developer and Computer Science Engineering student in Mumbai building AI-powered, user-centric web applications with Next.js, React, TypeScript, and Spring Boot.",
 } as const;
 
 export const BREAKPOINTS = {

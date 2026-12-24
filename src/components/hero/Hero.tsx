@@ -34,7 +34,7 @@ export function Hero() {
 
   return (
     <HeroStage>
-      <h1 id="main-content" tabIndex={-1} className="visually-hidden">
+      <h1 className="visually-hidden">
         {HERO_CONTENT.srTitle}
       </h1>
 
